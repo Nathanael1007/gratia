@@ -1,0 +1,104 @@
+<?php
+
+use App\Models\Achievement;
+use App\Models\Milestone;
+use App\Models\OrgMember;
+use App\Models\SiteSetting;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
+
+test('halaman utama merespons 200 ok', function () {
+    SiteSetting::set('tagline', 'Singing for His Grace');
+
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertSee('Gratia Choir');
+    $response->assertSee('Singing for His Grace');
+});
+
+test('hanya konten is_published yang tampil di halaman publik', function () {
+    SiteSetting::set('tagline', 'Singing for His Grace');
+
+    $publishedAchievement = Achievement::create([
+        'title' => 'Prestasi Terbit Nasional',
+        'year' => 2025,
+        'level' => 'nasional',
+        'is_published' => true,
+    ]);
+
+    $draftAchievement = Achievement::create([
+        'title' => 'Prestasi Rahasia Belum Terbit',
+        'year' => 2025,
+        'level' => 'nasional',
+        'is_published' => false,
+    ]);
+
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertSee('Prestasi Terbit Nasional');
+    $response->assertDontSee('Prestasi Rahasia Belum Terbit');
+});
+
+test('urutan milestone ditampilkan secara berurutan sesuai order', function () {
+    SiteSetting::set('tagline', 'Singing for His Grace');
+
+    Milestone::create([
+        'year' => 2020,
+        'title' => 'Milestone Pertama',
+        'order' => 1,
+        'is_published' => true,
+    ]);
+
+    Milestone::create([
+        'year' => 2024,
+        'title' => 'Milestone Kedua',
+        'order' => 2,
+        'is_published' => true,
+    ]);
+
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertSeeInOrder(['Milestone Pertama', 'Milestone Kedua']);
+});
+
+test('tree organisasi tampil dengan hierarki pembina dan ketua', function () {
+    SiteSetting::set('tagline', 'Singing for His Grace');
+
+    $pembina = OrgMember::create([
+        'name' => 'Nama Pembina',
+        'position' => 'Pembina',
+        'order' => 1,
+        'is_published' => true,
+    ]);
+
+    $ketua = OrgMember::create([
+        'parent_id' => $pembina->id,
+        'name' => 'Nama Ketua',
+        'position' => 'Ketua',
+        'order' => 1,
+        'is_published' => true,
+    ]);
+
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertSee('Nama Pembina');
+    $response->assertSee('Nama Ketua');
+});
+
+test('halaman sitemap xml dapat diakses', function () {
+    $response = $this->get('/sitemap.xml');
+
+    $response->assertStatus(200);
+});
+
+test('halaman admin panel login dapat diakses', function () {
+    $response = $this->get('/admin/login');
+
+    $response->assertStatus(200);
+});

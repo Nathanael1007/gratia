@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+
+class Achievement extends Model implements HasMedia
+{
+    use InteractsWithMedia;
+
+    protected $fillable = ['title', 'description', 'year', 'level', 'organizer', 'rank', 'is_published'];
+
+    protected $casts = [
+        'is_published' => 'boolean',
+        'year' => 'integer',
+    ];
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('photo')->singleFile();
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true);
+    }
+}
