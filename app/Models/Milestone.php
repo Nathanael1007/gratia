@@ -27,3 +27,4 @@ class Milestone extends Model implements HasMedia
         return $query->where('is_published', true);
     }
 }
+

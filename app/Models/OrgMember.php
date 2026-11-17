@@ -53,3 +53,4 @@ class OrgMember extends Model implements HasMedia
         return $query->whereNull('parent_id');
     }
 }
+

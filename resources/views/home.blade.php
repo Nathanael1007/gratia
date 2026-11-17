@@ -75,11 +75,15 @@
 
                 <!-- Editorial Content -->
                 <div class="lg:col-span-7 animate-fade-up">
-                    <div class="prose prose-lg text-[#6B6B6B] leading-relaxed">
+                    <div class="space-y-4 text-[#6B6B6B] text-base sm:text-lg leading-relaxed text-justify">
                         @if($history && $history->body)
-                            <p class="first-letter:font-['Playfair_Display'] first-letter:text-5xl first-letter:font-bold first-letter:text-[#862B7A] first-letter:mr-3 first-letter:float-left text-justify">
-                                {!! nl2br(e($history->body)) !!}
-                            </p>
+                            @foreach(preg_split('/\r\n\r\n|\n\n/', $history->body) as $index => $paragraph)
+                                @if(trim($paragraph))
+                                    <p class="{{ $index === 0 ? 'first-letter:font-[\'Playfair_Display\'] first-letter:text-5xl first-letter:font-bold first-letter:text-[#862B7A] first-letter:mr-3 first-letter:float-left' : '' }}">
+                                        {!! nl2br(e(trim($paragraph))) !!}
+                                    </p>
+                                @endif
+                            @endforeach
                         @else
                             <p>Konten sejarah sedang dalam proses peninjauan.</p>
                         @endif
@@ -434,3 +438,4 @@
         </div>
     </section>
 </x-layouts.app>
+

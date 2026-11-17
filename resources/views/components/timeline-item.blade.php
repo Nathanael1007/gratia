@@ -36,3 +36,4 @@
         <div class="hidden md:block md:w-1/2 {{ $isEven ? 'md:order-2' : 'md:order-1' }}"></div>
     </div>
 </div>
+
