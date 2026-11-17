@@ -149,77 +149,8 @@ class LoremIpsumSeeder extends Seeder
             ],
         ]);
 
-        // Struktur organisasi (tree, satu periode aktif)
-        $pembina = OrgMember::create([
-            'name' => 'Lorem Ipsum',
-            'position' => 'Pembina',
-            'order' => 1,
-            'is_published' => true,
-        ]);
-
-        $ketua = OrgMember::create([
-            'parent_id' => $pembina->id,
-            'name' => 'Dolor Amet',
-            'position' => 'Ketua',
-            'order' => 1,
-            'is_published' => true,
-        ]);
-
-        OrgMember::create([
-            'parent_id' => $ketua->id,
-            'name' => 'Lorem Ipsum',
-            'position' => 'Sekretaris',
-            'order' => 1,
-            'is_published' => true,
-        ]);
-
-        OrgMember::create([
-            'parent_id' => $ketua->id,
-            'name' => 'Dolor Sit',
-            'position' => 'Bendahara',
-            'order' => 2,
-            'is_published' => true,
-        ]);
-
-        $wakil = OrgMember::create([
-            'parent_id' => $ketua->id,
-            'name' => 'Amet Elit',
-            'position' => 'Wakil Ketua',
-            'order' => 3,
-            'is_published' => true,
-        ]);
-
-        OrgMember::create([
-            'parent_id' => $wakil->id,
-            'name' => 'Lorem Ipsum',
-            'position' => 'Divisi A',
-            'order' => 1,
-            'is_published' => true,
-        ]);
-
-        OrgMember::create([
-            'parent_id' => $wakil->id,
-            'name' => 'Lorem Ipsum',
-            'position' => 'Divisi B',
-            'order' => 2,
-            'is_published' => true,
-        ]);
-
-        OrgMember::create([
-            'parent_id' => $wakil->id,
-            'name' => 'Lorem Ipsum',
-            'position' => 'Divisi C',
-            'order' => 3,
-            'is_published' => true,
-        ]);
-
-        OrgMember::create([
-            'parent_id' => $wakil->id,
-            'name' => 'Lorem Ipsum',
-            'position' => 'Divisi D',
-            'order' => 4,
-            'is_published' => true,
-        ]);
+        // Struktur organisasi dikelola melalui bagan resmi Gratia Choir
+        // dan dapat dikonfigurasi melalui Filament Admin Panel (/admin/org-members)
 
         ContactPerson::insert([
             [
