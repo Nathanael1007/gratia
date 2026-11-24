@@ -160,7 +160,7 @@
                                         @if(trim($line))
                                             <li class="flex items-start gap-2.5">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-[#FFBC01] shrink-0 mt-2"></span>
-                                                <span class="leading-relaxed">{{ preg_replace('/^\d+\.\s*/', '', trim($line)) }}</span>
+                                                <span class="leading-relaxed">{{ preg_replace('/^(\d+\.|\•|\-|\*)\s*/u', '', trim($line)) }}</span>
                                             </li>
                                         @endif
                                     @endforeach

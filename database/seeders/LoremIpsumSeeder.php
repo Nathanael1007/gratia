@@ -46,7 +46,7 @@ class LoremIpsumSeeder extends Seeder
             [
                 'section' => 'vision',
                 'title' => 'Visi',
-                'body' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+                'body' => 'Menjadikan Gratia Choir sebagai organisasi paduan suara yang unggul dalam musikalitas serta menjadi ruang yang sehat dan suportif bagi dinamika perkembangan setiap anggotanya.',
                 'order' => 3,
                 'is_published' => true,
                 'created_at' => now(),
@@ -55,7 +55,7 @@ class LoremIpsumSeeder extends Seeder
             [
                 'section' => 'mission',
                 'title' => 'Misi',
-                'body' => "1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n2. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n3. Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+                'body' => "1. Mengembangkan kualitas vokal dan musikalitas\n2. Menciptakan lingkungan nyaman dan suportif\n3. Membangun kerja sama tim yang komunikatif",
                 'order' => 4,
                 'is_published' => true,
                 'created_at' => now(),
