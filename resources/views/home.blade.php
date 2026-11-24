@@ -393,10 +393,10 @@
                 </div>
 
                 <div class="flex flex-col items-center">
-                    <!-- Avatar circle with initials and golden ring -->
+                    <!-- Avatar circle with Gratia Choir Logo and golden ring -->
                     <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#862B7A] to-[#FFBC01] p-1 shadow-lg shadow-purple-900/50 mb-4">
-                        <div class="w-full h-full bg-[#1A1A1A] rounded-full flex items-center justify-center text-2xl font-bold font-['Playfair_Display'] text-[#FFBC01]">
-                            TA
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center overflow-hidden p-1 shadow-inner">
+                            <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="w-full h-full object-contain rounded-full">
                         </div>
                     </div>
 
@@ -435,21 +435,6 @@
                             <svg class="w-5 h-5 ml-auto text-white/80 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                             </svg>
-                        </a>
-                    </div>
-
-                    <!-- Secondary Email Contact -->
-                    <div class="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs text-gray-400">
-                        <span>Atau via email resmi:</span>
-                        <a href="mailto:thea.vania@student.unika.ac.id" class="inline-flex items-center gap-1.5 text-[#FFBC01] hover:underline font-semibold">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                            </svg>
-                            <span>thea.vania@student.unika.ac.id</span>
-                        </a>
-                        <span class="text-gray-600">&bull;</span>
-                        <a href="mailto:gratiachoir@unika.ac.id" class="inline-flex items-center gap-1.5 text-gray-300 hover:text-[#FFBC01] font-semibold">
-                            <span>gratiachoir@unika.ac.id</span>
                         </a>
                     </div>
                 </div>
