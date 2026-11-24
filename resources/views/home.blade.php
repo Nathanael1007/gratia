@@ -145,22 +145,22 @@
                 </div>
 
                 <!-- Misi Card -->
-                <div class="card p-8 bg-white border-t-4 border-[#FFBC01] flex flex-col justify-between">
+                <div class="card p-8 bg-white border-t-4 border-[#862B7A] flex flex-col justify-between">
                     <div>
-                        <div class="w-12 h-12 rounded-xl bg-[#FFBC01]/20 text-[#1A1A1A] flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6 text-[#1A1A1A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-12 h-12 rounded-xl bg-[#862B7A]/10 text-[#862B7A] flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
                         <h4 class="font-['Playfair_Display'] text-2xl font-bold text-[#1A1A1A] mb-3">Misi</h4>
-                        <ul class="space-y-3 text-sm sm:text-base text-[#6B6B6B]">
+                        <ul class="space-y-3.5 text-sm sm:text-base text-[#2A2A2A]">
                             @if($missions->isNotEmpty())
                                 @foreach($missions as $m)
                                     @foreach(explode("\n", $m->body) as $line)
                                         @if(trim($line))
-                                            <li class="flex items-start gap-2.5">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-[#FFBC01] shrink-0 mt-2"></span>
-                                                <span class="leading-relaxed">{{ preg_replace('/^(\d+\.|\•|\-|\*)\s*/u', '', trim($line)) }}</span>
+                                            <li class="flex items-start gap-3">
+                                                <span class="w-2 h-2 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                                                <span class="leading-relaxed font-medium">{{ preg_replace('/^(\d+\.|\•|\-|\*)\s*/u', '', trim($line)) }}</span>
                                             </li>
                                         @endif
                                     @endforeach
@@ -170,7 +170,7 @@
                             @endif
                         </ul>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs font-semibold uppercase tracking-wider text-[#FFBC01]">
+                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs font-semibold uppercase tracking-wider text-[#862B7A]">
                         Aksi & Pelayanan
                     </div>
                 </div>
