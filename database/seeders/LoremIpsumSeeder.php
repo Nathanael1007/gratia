@@ -21,7 +21,8 @@ class LoremIpsumSeeder extends Seeder
             ['key' => 'instagram', 'value' => 'https://instagram.com/gratiachoir', 'created_at' => now(), 'updated_at' => now()],
             ['key' => 'youtube', 'value' => 'https://youtube.com/@gratiachoir', 'created_at' => now(), 'updated_at' => now()],
             ['key' => 'address', 'value' => 'Universitas Katolik Soegijapranata, Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur, Semarang', 'created_at' => now(), 'updated_at' => now()],
-            ['key' => 'maps_embed', 'value' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.052861214013!2d110.4042857758778!3d-7.003080768591321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b6555555555%3A0x89753c9e6fcf237!2sUniversitas%20Katolik%20Soegijapranata!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid', 'created_at' => now(), 'updated_at' => now()],
+            ['key' => 'maps_url', 'value' => 'https://maps.app.goo.gl/eqiMsU9sfngkr9ow7', 'created_at' => now(), 'updated_at' => now()],
+            ['key' => 'maps_embed', 'value' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.839801831853!2d110.4026815!3d-7.0260944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b9845c9acc3%3A0xaa82f4dab3bcca0e!2sUnika%20Soegijapranata!5e0!3m2!1sid!2sid!4v1711000000000!5m2!1sid!2sid', 'created_at' => now(), 'updated_at' => now()],
         ]);
 
         Profile::insert([

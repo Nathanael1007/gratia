@@ -35,13 +35,13 @@
             <div class="md:col-span-4">
                 <h4 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] mb-4">Sekretariat & Jejaring</h4>
                 @if(!empty($settings['address']))
-                    <p class="text-sm text-[#6B6B6B] leading-relaxed mb-4 flex items-start gap-2">
-                        <svg class="w-5 h-5 text-[#862B7A] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ $settings['maps_url'] ?? 'https://maps.app.goo.gl/eqiMsU9sfngkr9ow7' }}" target="_blank" rel="noopener noreferrer" class="text-sm text-[#6B6B6B] hover:text-[#862B7A] transition-colors leading-relaxed mb-4 flex items-start gap-2 group">
+                        <svg class="w-5 h-5 text-[#862B7A] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
                         <span>{{ $settings['address'] }}</span>
-                    </p>
+                    </a>
                 @endif
 
                 <div class="flex items-center gap-3 mt-4">

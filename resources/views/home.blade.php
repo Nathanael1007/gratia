@@ -451,9 +451,13 @@
                         </svg>
                     </div>
                     <h4 class="font-['Playfair_Display'] text-lg font-bold text-white mb-1.5">Sekretariat</h4>
-                    <p class="text-xs text-gray-400 leading-relaxed">
+                    <p class="text-xs text-gray-400 leading-relaxed mb-3">
                         Gedung Thomas Aquinas, Kampus Soegijapranata Catholic University (SCU), Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur, Semarang
                     </p>
+                    <a href="{{ $settings['maps_url'] ?? 'https://maps.app.goo.gl/eqiMsU9sfngkr9ow7' }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-[#FFBC01] hover:underline font-semibold">
+                        <span>Petunjuk Arah (Google Maps)</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
                 </div>
 
                 <!-- 2. Layanan Pertunjukan -->
@@ -481,25 +485,42 @@
                         <a href="{{ $settings['instagram'] ?? 'https://instagram.com/gratiachoir' }}" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-[#FFBC01] transition-colors inline-flex items-center gap-1.5 justify-center md:justify-start">
                             <span>Instagram: @gratiachoir</span>
                         </a>
-                        <a href="{{ $settings['youtube'] ?? 'https://youtube.com/@gratiachoir' }}" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-[#FFBC01] transition-colors inline-flex items-center gap-1.5 justify-center md:justify-start">
+                        <a href="{{ $settings['youtube'] ?? 'https://www.youtube.com/@gratiachoir1991' }}" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-[#FFBC01] transition-colors inline-flex items-center gap-1.5 justify-center md:justify-start">
                             <span>YouTube: Gratia Choir SCU</span>
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Optional Google Maps Embed -->
+            <!-- Google Maps Embed -->
             @if(!empty($settings['maps_embed']))
-                <div class="mt-12 rounded-3xl overflow-hidden border border-white/10 shadow-2xl max-w-5xl mx-auto">
+                <div class="mt-12 rounded-3xl overflow-hidden border border-white/10 shadow-2xl max-w-5xl mx-auto bg-[#1A1A1A]">
+                    <div class="px-6 py-3.5 bg-white/5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-2 text-gray-300">
+                            <span class="w-2 h-2 rounded-full bg-[#FFBC01]"></span>
+                            <span class="font-medium text-white">Unika Soegijapranata</span>
+                            <span class="text-gray-400">• Kampus Bendan Dhuwur, Semarang</span>
+                        </div>
+                        <a
+                            href="{{ $settings['maps_url'] ?? 'https://maps.app.goo.gl/eqiMsU9sfngkr9ow7' }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-[#FFBC01] hover:text-amber-300 font-semibold transition-colors">
+                            <span>Buka di Aplikasi Google Maps</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
                     <iframe
                         src="{{ $settings['maps_embed'] }}"
                         width="100%"
-                        height="320"
+                        height="340"
                         style="border:0;"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
-                        title="Lokasi Sekretariat Gratia Choir">
+                        title="Lokasi Kampus Unika Soegijapranata - Sekretariat Gratia Choir">
                     </iframe>
                 </div>
             @endif
