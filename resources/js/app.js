@@ -56,6 +56,7 @@ if (!prefersReducedMotion) {
             opacity: 0,
             duration: 0.9,
             ease: 'power3.out',
+            clearProps: 'opacity,transform',
             scrollTrigger: {
                 trigger: el,
                 start: 'top 85%',
@@ -72,12 +73,18 @@ if (!prefersReducedMotion) {
             duration: 0.7,
             stagger: 0.12,
             ease: 'power3.out',
+            clearProps: 'opacity,transform',
             scrollTrigger: {
                 trigger: container,
                 start: 'top 85%',
                 toggleActions: 'play none none none',
             },
         });
+    });
+
+    // Refresh ScrollTrigger when images and styles finish loading
+    window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
     });
 
     // Number counters

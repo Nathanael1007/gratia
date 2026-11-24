@@ -123,10 +123,10 @@
                 </div>
             @endif
 
-            <!-- Visi & Misi Side-by-Side -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-stagger">
+            <!-- Visi & Misi Side-by-Side (Always 100% Solid & Highlighted) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Visi Card -->
-                <div class="card p-8 bg-white border-t-4 border-[#862B7A] flex flex-col justify-between">
+                <div class="card p-8 bg-white border-2 border-[#862B7A] flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-[#862B7A]/10 text-[#862B7A] flex items-center justify-center mb-6">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -135,20 +135,20 @@
                             </svg>
                         </div>
                         <h4 class="font-['Playfair_Display'] text-2xl font-bold text-[#1A1A1A] mb-3">Visi</h4>
-                        <p class="text-[#6B6B6B] leading-relaxed text-base">
+                        <p class="text-[#2A2A2A] leading-relaxed text-base font-medium">
                             {{ $vision->body ?? 'Menjadi paduan suara unggul yang memancarkan kasih dan keagungan Tuhan melalui seni vokal.' }}
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs font-semibold uppercase tracking-wider text-[#862B7A]">
+                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs font-bold uppercase tracking-wider text-[#862B7A]">
                         Arah Masa Depan
                     </div>
                 </div>
 
                 <!-- Misi Card -->
-                <div class="card p-8 bg-white border-t-4 border-[#862B7A] flex flex-col justify-between">
+                <div class="card p-8 bg-white border-2 border-[#862B7A] flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-[#862B7A]/10 text-[#862B7A] flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-6 h-6 text-[#862B7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
@@ -160,7 +160,7 @@
                                         @if(trim($line))
                                             <li class="flex items-start gap-3">
                                                 <span class="w-2 h-2 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
-                                                <span class="leading-relaxed font-medium">{{ preg_replace('/^(\d+\.|\•|\-|\*)\s*/u', '', trim($line)) }}</span>
+                                                <span class="leading-relaxed font-medium text-[#2A2A2A]">{{ preg_replace('/^(\d+\.|\•|\-|\*)\s*/u', '', trim($line)) }}</span>
                                             </li>
                                         @endif
                                     @endforeach
@@ -170,7 +170,7 @@
                             @endif
                         </ul>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs font-semibold uppercase tracking-wider text-[#862B7A]">
+                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs font-bold uppercase tracking-wider text-[#862B7A]">
                         Aksi & Pelayanan
                     </div>
                 </div>
