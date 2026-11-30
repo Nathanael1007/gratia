@@ -167,7 +167,7 @@ class LoremIpsumSeeder extends Seeder
                 'name' => 'Divisi Humas & Hubungan Luar',
                 'position' => 'Humas & Kerjasama',
                 'whatsapp' => '+6285117300395',
-                'email' => 'gratiachoir@unika.ac.id',
+                'email' => 'gratiachoir@gmail.com',
                 'order' => 2,
                 'created_at' => now(),
                 'updated_at' => now(),

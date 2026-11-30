@@ -3,6 +3,7 @@
 use App\Models\Achievement;
 use App\Models\Milestone;
 use App\Models\OrgMember;
+use App\Models\Profile;
 use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -17,6 +18,23 @@ test('halaman utama merespons 200 ok', function () {
     $response->assertStatus(200);
     $response->assertSee('Gratia Choir');
     $response->assertSee('Singing for His Grace');
+});
+
+test('halaman tentang kami merespons 200 ok', function () {
+    SiteSetting::set('tagline', 'Singing for His Grace');
+
+    Profile::create([
+        'section' => 'history',
+        'title' => 'Sejarah Gratia Choir',
+        'body' => 'Didirikan pada tahun 1991.',
+        'is_published' => true,
+    ]);
+
+    $response = $this->get('/tentang');
+
+    $response->assertStatus(200);
+    $response->assertSee('Sejarah Gratia Choir');
+    $response->assertSee('Visi, Misi & Karakter');
 });
 
 test('hanya konten is_published yang tampil di halaman publik', function () {
@@ -36,7 +54,7 @@ test('hanya konten is_published yang tampil di halaman publik', function () {
         'is_published' => false,
     ]);
 
-    $response = $this->get('/');
+    $response = $this->get('/prestasi');
 
     $response->assertStatus(200);
     $response->assertSee('Prestasi Terbit Nasional');
@@ -60,7 +78,7 @@ test('urutan milestone ditampilkan secara berurutan sesuai order', function () {
         'is_published' => true,
     ]);
 
-    $response = $this->get('/');
+    $response = $this->get('/prestasi');
 
     $response->assertStatus(200);
     $response->assertSeeInOrder(['Milestone Pertama', 'Milestone Kedua']);
@@ -84,11 +102,21 @@ test('tree organisasi tampil dengan hierarki pembina dan ketua', function () {
         'is_published' => true,
     ]);
 
-    $response = $this->get('/');
+    $response = $this->get('/struktur');
 
     $response->assertStatus(200);
     $response->assertSee('Nama Pembina');
     $response->assertSee('Nama Ketua');
+});
+
+test('halaman dokumentasi merespons 200 ok', function () {
+    SiteSetting::set('tagline', 'Singing for His Grace');
+
+    $response = $this->get('/dokumentasi');
+
+    $response->assertStatus(200);
+    $response->assertSee('Dokumentasi');
+    $response->assertSee('Galeri Pertunjukan');
 });
 
 test('halaman sitemap xml dapat diakses', function () {
