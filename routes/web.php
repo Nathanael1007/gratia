@@ -11,6 +11,10 @@ Route::get('/struktur', [HomeController::class, 'struktur'])->name('struktur');
 Route::get('/prestasi', [HomeController::class, 'prestasi'])->name('prestasi');
 Route::get('/dokumentasi', [HomeController::class, 'dokumentasi'])->name('dokumentasi');
 
+Route::get('/instagram', function () {
+    return redirect()->away('https://www.instagram.com/gratiachoir');
+})->name('instagram');
+
 Route::get('/sitemap.xml', function () {
     return Sitemap::create()
         ->add(Url::create(route('home'))->setPriority(1.0)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY))
