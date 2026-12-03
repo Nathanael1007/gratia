@@ -48,13 +48,30 @@ if (!prefersReducedMotion) {
                 const targetEl = document.querySelector(targetId);
                 if (targetEl) {
                     e.preventDefault();
-                    lenis.scrollTo(targetEl, { offset: -70 });
+                    const isWhatsappCta = targetId === '#whatsapp-cta-link';
+                    const scrollOffset = isWhatsappCta
+                        ? -Math.max(96, Math.round(window.innerHeight / 2 - targetEl.offsetHeight / 2))
+                        : -70;
+                    lenis.scrollTo(targetEl, { offset: scrollOffset });
+                    if (isWhatsappCta) {
+                        setTimeout(() => window.triggerWhatsappCtaAttention?.(), 350);
+                    }
                 }
             }
         });
     });
 
     window.lenis = lenis;
+} else {
+    document.querySelectorAll('a[href="#whatsapp-cta-link"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+            const targetEl = document.getElementById('whatsapp-cta-link');
+            if (!targetEl) return;
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'auto', block: 'center' });
+            window.triggerWhatsappCtaAttention?.();
+        });
+    });
 }
 
 // GSAP Animations
@@ -220,6 +237,20 @@ window.toggleInstagramExpand = function (buttonEl) {
     }
 };
 
+// Attention animation on WhatsApp CTA button (blink + scale + wiggle)
+window.triggerWhatsappCtaAttention = function () {
+    const cta = document.getElementById('whatsapp-cta-link');
+    if (!cta) return;
+    cta.classList.remove('cta-attention-animate');
+    void cta.offsetWidth; // restart CSS animation cleanly
+    cta.classList.add('cta-attention-animate');
+    cta.addEventListener(
+        'animationend',
+        () => cta.classList.remove('cta-attention-animate'),
+        { once: true }
+    );
+};
+
 // Interactive Service Tag Selector in Hubungi Pengurus
 window.selectServiceTag = function (buttonEl, serviceName) {
     const container = buttonEl.closest('[data-service-tags]');
@@ -238,6 +269,7 @@ window.selectServiceTag = function (buttonEl, serviceName) {
     if (cta) {
         const msg = `Halo Thea Atra Vania, saya ingin berkonsultasi mengenai layanan ${serviceName} dari Gratia Choir`;
         cta.href = `https://wa.me/6285117300395?text=${encodeURIComponent(msg)}`;
+        window.triggerWhatsappCtaAttention();
     }
     if (hint) {
         hint.textContent = `Topik dipilih: ${serviceName}`;

@@ -100,6 +100,43 @@
     }
 }
 
+/* Eye-catching attention animation for WhatsApp CTA (scale + wiggle + blink glow) */
+.cta-attention-animate {
+    animation: cta-attention 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+@keyframes cta-attention {
+    0% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.25), 0 0 0 0 rgba(255, 188, 1, 0);
+        filter: brightness(1);
+    }
+    20% {
+        transform: scale(1.06) rotate(-1.5deg);
+        box-shadow: 0 0 0 8px rgba(255, 188, 1, 0.55), 0 0 32px rgba(16, 185, 129, 0.75);
+        filter: brightness(1.14);
+    }
+    40% {
+        transform: scale(0.97) rotate(1.5deg);
+        box-shadow: 0 0 0 3px rgba(255, 188, 1, 0.25), 0 16px 24px rgba(16, 185, 129, 0.45);
+        filter: brightness(0.96);
+    }
+    60% {
+        transform: scale(1.05) rotate(-1deg);
+        box-shadow: 0 0 0 8px rgba(255, 188, 1, 0.5), 0 0 30px rgba(16, 185, 129, 0.7);
+        filter: brightness(1.12);
+    }
+    80% {
+        transform: scale(0.99) rotate(0.8deg);
+        box-shadow: 0 0 0 2px rgba(255, 188, 1, 0.2);
+        filter: brightness(1);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.25), 0 0 0 0 rgba(255, 188, 1, 0);
+        filter: brightness(1);
+    }
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
