@@ -25,11 +25,6 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
                 <!-- Left Column: Left-aligned Text Content -->
                 <div class="lg:col-span-7 text-left animate-fade-up">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#862B7A]/10 text-[#862B7A] text-xs font-semibold uppercase tracking-wider mb-4">
-                        <span class="w-2 h-2 rounded-full bg-[#862B7A] animate-pulse"></span>
-                        <span>Paduan Suara Mahasiswa Berprestasi</span>
-                    </div>
-
                     <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1A1A1A] tracking-tight leading-[1.15] mb-4">
                         Gratia <span class="text-[#862B7A]">Choir</span>
                     </h1>
@@ -39,24 +34,8 @@
                     </p>
 
                     <p class="text-base sm:text-lg text-[#6B6B6B] leading-relaxed mb-8 max-w-2xl">
-                        Selamat datang di laman resmi Unit Kegiatan Mahasiswa Paduan Suara Mahasiswa Gratia Choir Universitas Katolik Soegijapranata (SCU). Harmoni suara yang memuliakan Tuhan dan mengharumkan nama almamater di panggung nasional serta dunia.
+                        Selamat datang di laman resmi Unit Kegiatan Mahasiswa Paduan Suara Mahasiswa Gratia Choir Universitas Katolik Soegijapranata (SCU).
                     </p>
-
-                    <!-- Key highlights (Interactable Minimalist Pills) -->
-                    <div class="flex flex-wrap gap-3 mb-8">
-                        <a href="{{ route('prestasi') }}" class="interactive-pill inline-flex items-center gap-2 px-3.5 py-2 bg-white rounded-xl border border-gray-200/80 hover:border-[#FFBC01] shadow-sm text-xs text-[#1A1A1A] font-semibold">
-                            <span class="w-2 h-2 rounded-full bg-[#FFBC01]"></span>
-                            <span>Finalis EGP 2026 Maribor, Slovenia</span>
-                        </a>
-                        <a href="{{ route('tentang') }}" class="interactive-pill inline-flex items-center gap-2 px-3.5 py-2 bg-white rounded-xl border border-gray-200/80 hover:border-[#862B7A] shadow-sm text-xs text-[#1A1A1A] font-semibold">
-                            <span class="w-2 h-2 rounded-full bg-[#862B7A]"></span>
-                            <span>Eksis Sejak 1991</span>
-                        </a>
-                        <a href="#lokasi" class="interactive-pill inline-flex items-center gap-2 px-3.5 py-2 bg-white rounded-xl border border-gray-200/80 hover:border-emerald-500 shadow-sm text-xs text-[#1A1A1A] font-semibold">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span>SCU Semarang</span>
-                        </a>
-                    </div>
 
                     <!-- Call to Action Buttons -->
                     <div class="flex flex-wrap items-center gap-4">
