@@ -184,7 +184,7 @@
     {{-- 3. INSTAGRAM LIVE SCROLLABLE SECTION (@gratiachoir)      --}}
     {{-- ======================================================== --}}
     <section id="instagram" class="section-padding bg-white border-t border-gray-100">
-        <div class="max-w-5xl mx-auto px-4">
+        <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 animate-fade-up">
                 <span class="interactive-pill inline-flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-[#833AB4]/10 via-[#E1306C]/10 to-[#FCAF45]/10 text-[#E1306C] text-xs font-bold rounded-full uppercase tracking-wider mb-3">
                     <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
@@ -195,18 +195,19 @@
                 </h2>
                 <div class="w-16 h-1 bg-[#FFBC01] rounded-full mx-auto mt-4"></div>
                 <p class="text-sm sm:text-base text-[#6B6B6B] mt-3 max-w-xl mx-auto leading-relaxed">
-                    Ikuti informasi terkini mengenai kompetisi, penampilan, dankeseruan dalam Gratia Choir.
+                    Ikuti informasi terkini mengenai kompetisi, penampilan, dan keseruan dalam Gratia Choir.
                 </p>
             </div>
 
-            <!-- Minimalist Scrollable Official Instagram Container -->
-            <div class="flex justify-center animate-fade-up">
-                <div class="w-full max-w-[680px] rounded-2xl overflow-hidden shadow-lg border border-gray-200/90 bg-white transition-shadow duration-300 hover:shadow-xl">
+            <!-- Minimalist Scrollable Official Instagram Container (Aligned with Navbar Logo & Hubungi Kami) -->
+            <div class="animate-fade-up">
+                <div class="w-full rounded-2xl overflow-hidden shadow-lg border border-gray-200/90 bg-white transition-shadow duration-300 hover:shadow-xl">
                     <!-- Minimalist Interactive Header Bar -->
-                    <div class="px-4 sm:px-5 py-3 bg-[#FAFAFA] border-b border-gray-200/80 flex items-center justify-between gap-3">
+                    <div class="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-b border-gray-200/80 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                             <span class="text-xs sm:text-sm font-semibold text-[#1A1A1A] truncate">@gratiachoir</span>
+                            <span class="hidden sm:inline-block text-[11px] text-[#6B6B6B] px-2 py-0.5 bg-white border border-gray-200 rounded-full">Official Feed</span>
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">
@@ -214,7 +215,7 @@
                                 href="{{ $settings['instagram'] ?? 'https://www.instagram.com/gratiachoir' }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="interactive-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#862B7A] hover:bg-[#6a2260] text-white text-xs font-semibold">
+                                class="interactive-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#862B7A] hover:bg-[#6a2260] text-white text-xs font-semibold shadow-sm">
                                 <span>Buka di Instagram</span>
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -228,12 +229,12 @@
                         id="instagram-scroll-viewport"
                         data-lenis-prevent
                         data-expanded="false"
-                        class="max-h-[540px] sm:max-h-[600px] overflow-y-auto overscroll-contain minimal-scrollbar bg-white transition-[max-height] duration-300 ease-out">
+                        class="max-h-[560px] sm:max-h-[620px] overflow-y-auto overscroll-contain minimal-scrollbar bg-white transition-[max-height] duration-300 ease-out">
                         <blockquote
                             class="instagram-media"
                             data-instgrm-permalink="https://www.instagram.com/gratiachoir/?utm_source=ig_embed&amp;utm_campaign=loading"
                             data-instgrm-version="14"
-                            style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0 auto; max-width:680px; min-width:280px; padding:0; width:100%;">
+                            style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0; max-width:100%; min-width:100%; padding:0; width:100%;">
                             <div class="p-10 text-center">
                                 <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FCAF45] via-[#E1306C] to-[#833AB4] p-0.5 mx-auto mb-3">
                                     <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Gratia Choir" class="w-full h-full object-contain rounded-full bg-white p-1">
@@ -248,9 +249,10 @@
                         </blockquote>
                     </div>
 
-                    <!-- Minimalist Scroll Controls Footer -->
-                    <div class="px-4 sm:px-5 py-2.5 bg-[#FAFAFA] border-t border-gray-200/80 flex items-center justify-between text-[11px] text-[#6B6B6B]">
+                    <!-- Minimalist Footer Info Bar -->
+                    <div class="px-5 sm:px-6 py-3 bg-[#FAFAFA] border-t border-gray-200/80 flex items-center justify-between text-[11px] text-[#6B6B6B]">
                         <span>Akun resmi Instagram @gratiachoir milik Gratia Choir</span>
+                        <span class="hidden sm:inline text-[#862B7A] font-medium">Scroll di dalam kotak untuk melihat feed</span>
                     </div>
                 </div>
             </div>
@@ -397,7 +399,7 @@
                             <span>&nearr;</span>
                         </a>
                         <a href="{{ $settings['youtube'] ?? 'https://www.youtube.com/@gratiachoir1991' }}" target="_blank" rel="noopener noreferrer" class="interactive-pill px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 hover:text-[#FFBC01] inline-flex items-center justify-between gap-2">
-                            <span>YouTube: Gratia Choir SCU</span>
+                            <span>YouTube: Gratia Choir</span>
                             <span>&nearr;</span>
                         </a>
                     </div>
@@ -414,14 +416,14 @@
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-10 animate-fade-up">
                     <span class="interactive-pill inline-block px-3.5 py-1.5 bg-[#FFBC01]/15 text-[#FFBC01] text-xs font-bold rounded-full uppercase tracking-wider mb-3">
-                        Lokasi Sekretariat & Kampus
+                        Lokasi Kampus SCU
                     </span>
                     <h2 class="font-['Playfair_Display'] text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                        Lokasi SCU Semarang
+                        Lokasi Kampus Universitas Katolik Soegijapranata
                     </h2>
                     <div class="w-16 h-1 bg-[#FFBC01] rounded-full mx-auto mt-4"></div>
                     <p class="text-sm sm:text-base text-gray-300 mt-3 max-w-xl mx-auto leading-relaxed">
-                        Gedung Thomas Aquinas, Universitas Katolik Soegijapranata (SCU), Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur, Semarang.
+                        Universitas Katolik Soegijapranata (SCU), Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur, Semarang.
                     </p>
                 </div>
 
@@ -433,12 +435,6 @@
                             <span class="text-gray-400">• Kampus Bendan Dhuwur, Semarang</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button
-                                type="button"
-                                onclick="copyTextWithFeedback(this, 'Gedung Thomas Aquinas, Kampus Unika Soegijapranata (SCU), Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur, Semarang')"
-                                class="interactive-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 hover:text-white font-medium">
-                                <span data-copy-label>Salin Alamat</span>
-                            </button>
                             <a
                                 href="{{ $settings['maps_url'] ?? 'https://maps.app.goo.gl/eqiMsU9sfngkr9ow7' }}"
                                 target="_blank"

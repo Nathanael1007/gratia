@@ -60,6 +60,15 @@
     }
 }
 
+/* Allow official Instagram embed iframe to fill the full card width cleanly */
+#instagram-scroll-viewport .instagram-media,
+#instagram-scroll-viewport .instagram-media-rendered {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+}
+
 /* Minimalist custom scrollbar for scrollable Instagram container */
 .minimal-scrollbar {
     scrollbar-width: thin;
