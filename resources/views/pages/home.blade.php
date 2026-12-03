@@ -199,9 +199,9 @@
                 </p>
             </div>
 
-            <!-- Minimalist Scrollable Official Instagram Container (Aligned with Navbar Logo & Hubungi Kami) -->
-            <div class="animate-fade-up">
-                <div class="w-full rounded-2xl overflow-hidden shadow-lg border border-gray-200/90 bg-white transition-shadow duration-300 hover:shadow-xl">
+            <!-- Minimalist Scrollable Official Instagram Container (Aligned with 'G' of Gratia Choir & Centered) -->
+            <div class="animate-fade-up lg:px-16">
+                <div class="w-full mx-auto rounded-2xl overflow-hidden shadow-lg border border-gray-200/90 bg-white transition-shadow duration-300 hover:shadow-xl">
                     <!-- Minimalist Interactive Header Bar -->
                     <div class="px-5 sm:px-6 py-3.5 bg-[#FAFAFA] border-b border-gray-200/80 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-2.5 min-w-0">
