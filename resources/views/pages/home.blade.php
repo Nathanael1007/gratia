@@ -8,30 +8,27 @@
         <div class="absolute bottom-10 right-10 w-80 h-80 bg-[#FFBC01]/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <!-- Center Hook Badge with Gratia Choir Logo -->
-            <div class="flex justify-center mb-8 sm:mb-10 animate-fade-up">
-                <a href="#instagram" class="interactive-pill inline-flex items-center gap-3.5 px-5 py-2.5 bg-white/95 backdrop-blur-md rounded-full shadow-md border border-purple-100 hover:border-[#862B7A]/40">
-                    <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="h-9 w-auto object-contain rounded-full shadow-sm">
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="font-bold text-[#862B7A] tracking-wider uppercase">UKM Gratia Choir</span>
-                        <span class="text-gray-300">•</span>
-                        <span class="text-gray-600 font-medium hidden sm:inline">Universitas Katolik Soegijapranata Semarang</span>
-                        <span class="text-gray-600 font-medium sm:hidden">SCU Semarang</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Two-Column Hero Grid: Left Text, Right Activity Photo Placeholder -->
+            <!-- Two-Column Hero Grid: Left Brand + Text, Right Activity Showcase -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                <!-- Left Column: Left-aligned Text Content -->
+                <!-- Left Column: Large Logo + Title/Tagline + Description + CTA -->
                 <div class="lg:col-span-7 text-left animate-fade-up">
-                    <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1A1A1A] tracking-tight leading-[1.15] mb-4">
-                        Gratia <span class="text-[#862B7A]">Choir</span>
-                    </h1>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 mb-6">
+                        <!-- Large Gratia Choir Logo -->
+                        <a href="#instagram" class="interactive-card shrink-0 w-28 h-28 sm:w-32 sm:h-32 lg:w-36 lg:h-36 rounded-3xl bg-white p-2.5 shadow-lg border border-purple-100 hover:border-[#862B7A]/40 flex items-center justify-center overflow-hidden" aria-label="Logo Gratia Choir">
+                            <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="w-full h-full object-contain rounded-2xl">
+                        </a>
 
-                    <p class="font-['Playfair_Display'] italic text-2xl sm:text-3xl lg:text-4xl text-[#FFBC01] font-semibold mb-5 drop-shadow-sm">
-                        "{{ $settings['tagline'] ?? 'Singing for His Grace' }}"
-                    </p>
+                        <!-- Title & Tagline beside Logo -->
+                        <div class="min-w-0">
+                            <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#1A1A1A] tracking-tight leading-[1.1] mb-2">
+                                Gratia <span class="text-[#862B7A]">Choir</span>
+                            </h1>
+
+                            <p class="font-['Playfair_Display'] italic text-xl sm:text-2xl lg:text-3xl text-[#FFBC01] font-semibold drop-shadow-sm">
+                                "{{ $settings['tagline'] ?? 'Singing for His Grace' }}"
+                            </p>
+                        </div>
+                    </div>
 
                     <p class="text-base sm:text-lg text-[#6B6B6B] leading-relaxed mb-8 max-w-2xl">
                         Selamat datang di website resmi Unit Kegiatan Mahasiswa Paduan Suara Mahasiswa Gratia Choir Universitas Katolik Soegijapranata (SCU).
@@ -207,7 +204,7 @@
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                             <span class="text-xs sm:text-sm font-semibold text-[#1A1A1A] truncate">@gratiachoir</span>
-                            <span class="hidden sm:inline-block text-[11px] text-[#6B6B6B] px-2 py-0.5 bg-white border border-gray-200 rounded-full">Official Feed</span>
+                            <span class="hidden sm:inline-block text-[11px] text-[#6B6B6B] px-2 py-0.5 bg-white border border-gray-200 rounded-full">Official Instagram</span>
                         </div>
 
                         <div class="flex items-center gap-2 shrink-0">
@@ -252,7 +249,6 @@
                     <!-- Minimalist Footer Info Bar -->
                     <div class="px-5 sm:px-6 py-3 bg-[#FAFAFA] border-t border-gray-200/80 flex items-center justify-between text-[11px] text-[#6B6B6B]">
                         <span>Akun resmi Instagram @gratiachoir milik Gratia Choir</span>
-                        <span class="hidden sm:inline text-[#862B7A] font-medium">Scroll di dalam kotak untuk melihat feed</span>
                     </div>
                 </div>
             </div>
