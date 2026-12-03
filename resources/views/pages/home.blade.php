@@ -12,19 +12,19 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
                 <!-- Left Column: Large Logo + Title/Tagline + Description + CTA -->
                 <div class="lg:col-span-7 text-left animate-fade-up">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8 mb-6">
-                        <!-- Pure Large Gratia Choir Logo (2x Larger, No Link) -->
-                        <div class="shrink-0 w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 xl:w-72 xl:h-72 flex items-center justify-center">
-                            <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="w-full h-full object-contain rounded-3xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 mb-6">
+                        <!-- Large Gratia Choir Logo (1.5x, Border + Shadow + UI Animation, No Link) -->
+                        <div class="interactive-card ui-ripple-host !cursor-default shrink-0 w-40 h-40 sm:w-48 sm:h-48 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-3xl bg-white p-3 shadow-lg border border-purple-100 hover:border-[#862B7A]/40 flex items-center justify-center overflow-hidden">
+                            <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="w-full h-full object-contain rounded-2xl">
                         </div>
 
                         <!-- Title & Tagline beside Logo -->
                         <div class="min-w-0">
-                            <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] font-extrabold text-[#1A1A1A] tracking-tight leading-[1.1] mb-2">
+                            <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem] font-extrabold text-[#1A1A1A] tracking-tight leading-[1.1] mb-2">
                                 Gratia <span class="text-[#862B7A]">Choir</span>
                             </h1>
 
-                            <p class="font-['Playfair_Display'] italic text-xl sm:text-2xl lg:text-2xl xl:text-[1.75rem] text-[#FFBC01] font-semibold drop-shadow-sm">
+                            <p class="font-['Playfair_Display'] italic text-xl sm:text-2xl lg:text-3xl text-[#FFBC01] font-semibold drop-shadow-sm">
                                 "{{ $settings['tagline'] ?? 'Singing for His Grace' }}"
                             </p>
                         </div>
