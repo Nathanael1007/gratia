@@ -7,19 +7,12 @@
     <meta name="keywords" content="Gratia Choir, Paduan Suara, Soegijapranata Catholic University, UKM, Semarang, Choir">
     <meta name="author" content="UKM Gratia Choir">
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph (Link Preview WhatsApp & Instagram) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:title" content="Gratia Choir - {{ $settings['tagline'] ?? 'Singing for His Grace' }}">
     <meta property="og:description" content="Website Resmi UKM Paduan Suara Gratia Choir Universitas Katolik Soegijapranata">
     <meta property="og:image" content="{{ asset('images/logo/gratia.jpg') }}">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{{ url('/') }}">
-    <meta name="twitter:title" content="Gratia Choir - {{ $settings['tagline'] ?? 'Singing for His Grace' }}">
-    <meta name="twitter:description" content="Website Resmi UKM Paduan Suara Gratia Choir Universitas Katolik Soegijapranata">
-    <meta name="twitter:image" content="{{ asset('images/logo/gratia.jpg') }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo/gratia.jpg') }}">
