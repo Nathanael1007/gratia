@@ -207,7 +207,51 @@
     </section>
 
     {{-- ======================================================== --}}
-    {{-- 3. CONTACT PERSON SECTION (TANPA FORMULIR)                --}}
+    {{-- 3. INSTAGRAM LIVE PREVIEW SECTION (@gratiachoir)         --}}
+    {{-- ======================================================== --}}
+    <section id="instagram" class="section-padding bg-white border-t border-gray-100">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-10 animate-fade-up">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-[#833AB4]/10 via-[#E1306C]/10 to-[#FCAF45]/10 text-[#E1306C] text-xs font-bold rounded-full uppercase tracking-wider mb-3">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    <span>Instagram Resmi</span>
+                </span>
+                <h2 class="font-['Playfair_Display'] text-3xl sm:text-4xl font-bold text-[#1A1A1A] tracking-tight">
+                    Preview Live @gratiachoir
+                </h2>
+                <div class="w-16 h-1 bg-[#FFBC01] rounded-full mx-auto mt-4"></div>
+                <p class="text-sm sm:text-base text-[#6B6B6B] mt-3 max-w-xl mx-auto leading-relaxed">
+                    Pantau langsung aktivitas latihan, penampilan panggung, serta informasi terbaru langsung dari akun Instagram resmi kami.
+                </p>
+            </div>
+
+            <!-- Official Live Instagram Profile Embed (Direct from Instagram) -->
+            <div class="flex justify-center animate-fade-up">
+                <div class="w-full max-w-[658px] rounded-2xl overflow-hidden shadow-xl border border-gray-200/80 bg-white">
+                    <blockquote
+                        class="instagram-media"
+                        data-instgrm-permalink="https://www.instagram.com/gratiachoir/?utm_source=ig_embed&amp;utm_campaign=loading"
+                        data-instgrm-version="14"
+                        style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0; max-width:658px; min-width:300px; padding:0; width:100%;">
+                        <div class="p-8 text-center">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FCAF45] via-[#E1306C] to-[#833AB4] p-0.5 mx-auto mb-3">
+                                <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Gratia Choir" class="w-full h-full object-contain rounded-full bg-white p-1">
+                            </div>
+                            <p class="text-sm font-semibold text-[#1A1A1A] mb-1">@gratiachoir</p>
+                            <p class="text-xs text-[#6B6B6B] mb-4">Memuat pratinjau langsung dari Instagram...</p>
+                            <a href="{{ $settings['instagram'] ?? 'https://www.instagram.com/gratiachoir' }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0095F6] hover:bg-[#1877F2] text-white text-xs font-semibold transition-colors">
+                                <span>Buka @gratiachoir di Instagram</span>
+                            </a>
+                        </div>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ======================================================== --}}
+    {{-- 4. CONTACT PERSON SECTION (TANPA FORMULIR)                --}}
     {{-- ======================================================== --}}
     <section id="kontak" class="section-padding bg-gradient-to-b from-[#1A1A1A] via-[#161616] to-[#0D0D0D] text-white border-t border-gray-800 relative overflow-hidden">
         <!-- Background subtle lighting effects -->
@@ -335,10 +379,29 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Google Maps Embed -->
-            @if(!empty($settings['maps_embed']))
-                <div class="mt-12 rounded-3xl overflow-hidden border border-white/10 shadow-2xl max-w-5xl mx-auto bg-[#1A1A1A]">
+    {{-- ======================================================== --}}
+    {{-- 5. LOKASI SCU (GOOGLE MAPS EMBED)                        --}}
+    {{-- ======================================================== --}}
+    @if(!empty($settings['maps_embed']))
+        <section id="lokasi" class="section-padding bg-[#0D0D0D] text-white border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="text-center mb-10 animate-fade-up">
+                    <span class="inline-block px-3.5 py-1.5 bg-[#FFBC01]/15 text-[#FFBC01] text-xs font-bold rounded-full uppercase tracking-wider mb-3">
+                        Lokasi Sekretariat & Kampus
+                    </span>
+                    <h2 class="font-['Playfair_Display'] text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                        Lokasi SCU Semarang
+                    </h2>
+                    <div class="w-16 h-1 bg-[#FFBC01] rounded-full mx-auto mt-4"></div>
+                    <p class="text-sm sm:text-base text-gray-300 mt-3 max-w-xl mx-auto leading-relaxed">
+                        Gedung Thomas Aquinas, Universitas Katolik Soegijapranata (SCU), Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur, Semarang.
+                    </p>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#1A1A1A] animate-fade-up">
                     <div class="px-6 py-3.5 bg-white/5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div class="flex items-center gap-2 text-gray-300">
                             <span class="w-2 h-2 rounded-full bg-[#FFBC01]"></span>
@@ -359,7 +422,7 @@
                     <iframe
                         src="{{ $settings['maps_embed'] }}"
                         width="100%"
-                        height="340"
+                        height="380"
                         style="border:0;"
                         allowfullscreen=""
                         loading="lazy"
@@ -367,7 +430,11 @@
                         title="Lokasi Kampus Unika Soegijapranata - Sekretariat Gratia Choir">
                     </iframe>
                 </div>
-            @endif
-        </div>
-    </section>
+            </div>
+        </section>
+    @endif
+
+    @push('scripts')
+        <script async src="https://www.instagram.com/embed.js"></script>
+    @endpush
 </x-layouts.app>
