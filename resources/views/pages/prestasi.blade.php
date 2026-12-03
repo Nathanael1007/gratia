@@ -37,49 +37,49 @@
                 subtitle="Capaian gemilang yang diraih Gratia Choir dalam berbagai kejuaraan paduan suara"
             />
 
-            <!-- Counter Cards -->
+            <!-- Interactive Counter Cards (Click to Filter) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12 animate-fade-up">
-                <div class="card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A]">
+                <button type="button" @click="currentFilter = 'semua'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A]" :class="currentFilter === 'semua' ? 'ring-2 ring-[#862B7A]/30' : ''">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#862B7A]">
                         <span class="counter" data-target="{{ $achievements->count() }}">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Total Prestasi</p>
-                </div>
-                <div class="card p-6 text-center bg-[#F7F5F8] border-b-4 border-indigo-600">
+                </button>
+                <button type="button" @click="currentFilter = 'nasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-indigo-600" :class="currentFilter === 'nasional' ? 'ring-2 ring-indigo-500/30' : ''">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-indigo-700">
                         <span class="counter" data-target="{{ $achievements->where('level', 'nasional')->count() }}">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Tingkat Nasional</p>
-                </div>
-                <div class="card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]">
+                </button>
+                <button type="button" @click="currentFilter = 'internasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]" :class="currentFilter === 'internasional' ? 'ring-2 ring-[#FFBC01]/50' : ''">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#1A1A1A]">
                         <span class="counter" data-target="{{ $achievements->where('level', 'internasional')->count() }}">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Tingkat Internasional</p>
-                </div>
+                </button>
             </div>
 
             <!-- Filter Buttons (No Reload) -->
-            <div class="flex items-center justify-center gap-2 mb-10 animate-fade-up">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-10 animate-fade-up">
                 <button
                     @click="currentFilter = 'semua'"
                     type="button"
                     :class="currentFilter === 'semua' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
                     Semua ({{ $achievements->count() }})
                 </button>
                 <button
                     @click="currentFilter = 'nasional'"
                     type="button"
                     :class="currentFilter === 'nasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
                     Nasional ({{ $achievements->where('level', 'nasional')->count() }})
                 </button>
                 <button
                     @click="currentFilter = 'internasional'"
                     type="button"
                     :class="currentFilter === 'internasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
                     Internasional ({{ $achievements->where('level', 'internasional')->count() }})
                 </button>
             </div>

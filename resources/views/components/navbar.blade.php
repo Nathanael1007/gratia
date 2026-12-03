@@ -3,9 +3,9 @@
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
-            <!-- Brand Logo (Inspirasi ti.unika.ac.id: Logo + Nama Instansi) -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3.5 group" aria-label="Beranda Gratia Choir">
-                <div class="p-1 bg-white rounded-xl shadow-sm border border-gray-100 group-hover:border-[#862B7A]/30 transition-all">
+            <!-- Brand Logo -->
+            <a href="{{ route('home') }}" class="flex items-center gap-3.5 group active:scale-[0.98] transition-transform" aria-label="Beranda Gratia Choir">
+                <div class="p-1 bg-white rounded-xl shadow-sm border border-gray-100 group-hover:border-[#862B7A]/30 group-hover:shadow transition-all">
                     <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="h-10 w-auto object-contain rounded-lg">
                 </div>
                 <div class="flex flex-col">
@@ -17,23 +17,23 @@
             <!-- Desktop Nav (Multi-page Navigation dengan Active Highlight) -->
             <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
                 <a href="{{ route('home') }}"
-                   class="nav-link py-1 relative transition-colors {{ request()->routeIs('home') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A]' }}">
+                   class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('home') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
                     Beranda
                 </a>
                 <a href="{{ route('tentang') }}"
-                   class="nav-link py-1 relative transition-colors {{ request()->routeIs('tentang') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A]' }}">
+                   class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('tentang') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
                     Tentang Kami
                 </a>
                 <a href="{{ route('struktur') }}"
-                   class="nav-link py-1 relative transition-colors {{ request()->routeIs('struktur') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A]' }}">
+                   class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('struktur') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
                     Struktur Organisasi
                 </a>
                 <a href="{{ route('prestasi') }}"
-                   class="nav-link py-1 relative transition-colors {{ request()->routeIs('prestasi') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A]' }}">
+                   class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('prestasi') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
                     Prestasi & Linimasa
                 </a>
                 <a href="{{ route('dokumentasi') }}"
-                   class="nav-link py-1 relative transition-colors {{ request()->routeIs('dokumentasi') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A]' }}">
+                   class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('dokumentasi') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
                     Dokumentasi
                 </a>
                 <a href="{{ route('home') }}#kontak" class="btn-primary text-xs !py-2.5 !px-5 shadow-sm">
@@ -42,7 +42,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>

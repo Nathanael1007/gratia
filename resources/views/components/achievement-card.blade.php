@@ -1,6 +1,6 @@
 @props(['achievement'])
 
-<div class="card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/30 transition-all duration-300">
+<div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
         @if($achievement->getFirstMediaUrl('photo'))

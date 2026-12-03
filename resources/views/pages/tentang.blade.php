@@ -84,7 +84,7 @@
 
             <!-- Profil Card -->
             @if($profile && $profile->body)
-                <div class="card p-8 md:p-10 mb-10 animate-fade-up bg-white border border-gray-100 shadow-sm">
+                <div class="card interactive-card p-8 md:p-10 mb-10 animate-fade-up bg-white border border-gray-100 hover:border-[#862B7A]/40 shadow-sm">
                     <h3 class="font-['Playfair_Display'] text-2xl font-bold text-[#1A1A1A] mb-6 flex items-center gap-3 pb-3 border-b border-gray-100">
                         <span class="w-3 h-7 bg-[#862B7A] rounded-full"></span>
                         <span>{{ $profile->title ?? 'Profil Organisasi' }}</span>
@@ -104,7 +104,7 @@
             <!-- Visi & Misi Side-by-Side (Always 100% Solid & Highlighted) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Visi Card -->
-                <div class="card p-8 bg-white border-2 border-[#862B7A] flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                <div class="card interactive-card p-8 bg-white border-2 border-[#862B7A] flex flex-col justify-between shadow-sm">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-[#862B7A]/10 text-[#862B7A] flex items-center justify-center mb-6">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,7 +123,7 @@
                 </div>
 
                 <!-- Misi Card -->
-                <div class="card p-8 bg-white border-2 border-[#862B7A] flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                <div class="card interactive-card p-8 bg-white border-2 border-[#862B7A] flex flex-col justify-between shadow-sm">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-[#862B7A]/10 text-[#862B7A] flex items-center justify-center mb-6">
                             <svg class="w-6 h-6 text-[#862B7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
