@@ -49,32 +49,20 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Interactable Activity Showcase Card -->
+                <!-- Right Column: Gratia Choir Photo Showcase -->
                 <div class="lg:col-span-5 animate-fade-up">
-                    <a href="{{ route('dokumentasi') }}" class="block relative group focus:outline-none">
+                    <a href="{{ route('dokumentasi') }}" class="block relative group focus:outline-none" title="Lihat Galeri Video Dokumentasi Gratia Choir">
                         <!-- Decorative glow -->
                         <div class="absolute -inset-2 bg-gradient-to-r from-[#862B7A]/20 via-[#FFBC01]/20 to-[#862B7A]/10 rounded-3xl blur-xl opacity-60 group-hover:opacity-100 transition duration-500"></div>
 
-                        <!-- Card Container -->
-                        <div class="interactive-card relative aspect-[4/3] sm:aspect-[16/11] rounded-3xl border-2 border-dashed border-[#862B7A]/30 group-hover:border-[#862B7A] bg-gradient-to-br from-purple-50/60 via-white to-amber-50/40 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-lg backdrop-blur-sm overflow-hidden">
-                            <!-- Subtle musical notes decorative background -->
-                            <div class="absolute top-4 right-4 text-[#862B7A]/10 text-6xl font-serif select-none pointer-events-none group-hover:scale-110 transition-transform duration-500">&#9835;</div>
-                            <div class="absolute bottom-4 left-4 text-[#FFBC01]/20 text-5xl font-serif select-none pointer-events-none group-hover:scale-110 transition-transform duration-500">&#9834;</div>
-
-                            <!-- Icon & Info -->
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white shadow-md border border-purple-100 flex items-center justify-center text-[#862B7A] mb-4 group-hover:scale-110 group-hover:bg-[#862B7A] group-hover:text-white transition-all duration-300">
-                                <svg class="w-8 h-8 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
-
-                            <h3 class="font-['Playfair_Display'] text-lg sm:text-xl font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors mb-2">
-                                Dokumentasi Penampilan & Kegiatan
-                            </h3>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#862B7A] group-hover:gap-2.5 transition-all">
-                                <span>Buka Dokumentasi</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                            </span>
+                        <!-- Photo Card Container -->
+                        <div class="interactive-card relative aspect-[3/2] rounded-3xl border border-purple-100 group-hover:border-[#862B7A]/50 bg-white shadow-xl overflow-hidden">
+                            <img
+                                src="{{ asset('images/hero-gratia-choir.jpg') }}"
+                                alt="Keluarga Besar Gratia Choir - Sing. Bloom. Inspire!"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         </div>
                     </a>
                 </div>
