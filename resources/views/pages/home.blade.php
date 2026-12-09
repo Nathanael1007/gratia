@@ -8,23 +8,23 @@
         <div class="absolute bottom-10 right-10 w-80 h-80 bg-[#FFBC01]/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <!-- Two-Column Hero Grid: Left Brand + Text, Right Activity Showcase -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <!-- Two-Column Hero Grid: Left Brand + Text, Right Photo Hook -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-10 items-center">
                 <!-- Left Column: Large Logo + Title/Tagline + Description + CTA -->
-                <div class="lg:col-span-7 text-left animate-fade-up">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 mb-6">
+                <div class="lg:col-span-7 xl:col-span-6 text-left animate-fade-up">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6 mb-6">
                         <!-- Large Gratia Choir Logo (1.5x, Border + Shadow + UI Animation, No Link) -->
-                        <div class="interactive-card ui-ripple-host !cursor-default shrink-0 w-40 h-40 sm:w-48 sm:h-48 lg:w-52 lg:h-52 xl:w-56 xl:h-56 rounded-3xl bg-white p-3 shadow-lg border border-purple-100 hover:border-[#862B7A]/40 flex items-center justify-center overflow-hidden">
+                        <div class="interactive-card ui-ripple-host !cursor-default shrink-0 w-40 h-40 sm:w-48 sm:h-48 lg:w-48 lg:h-48 xl:w-52 xl:h-52 rounded-3xl bg-white p-3 shadow-lg border border-purple-100 hover:border-[#862B7A]/40 flex items-center justify-center overflow-hidden">
                             <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="w-full h-full object-contain rounded-2xl">
                         </div>
 
                         <!-- Title & Tagline beside Logo -->
                         <div class="min-w-0">
-                            <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem] font-extrabold text-[#1A1A1A] tracking-tight leading-[1.1] mb-2">
+                            <h1 class="font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-[3.1rem] xl:text-[3.25rem] font-extrabold text-[#1A1A1A] tracking-tight leading-[1.1] mb-2">
                                 Gratia <span class="text-[#862B7A]">Choir</span>
                             </h1>
 
-                            <p class="font-['Playfair_Display'] italic text-xl sm:text-2xl lg:text-3xl text-[#FFBC01] font-semibold drop-shadow-sm">
+                            <p class="font-['Playfair_Display'] italic text-xl sm:text-2xl lg:text-[1.75rem] xl:text-3xl text-[#FFBC01] font-semibold drop-shadow-sm">
                                 "{{ $settings['tagline'] ?? 'Singing for His Grace' }}"
                             </p>
                         </div>
@@ -49,22 +49,21 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Gratia Choir Photo Showcase -->
-                <div class="lg:col-span-5 animate-fade-up">
-                    <a href="{{ route('dokumentasi') }}" class="block relative group focus:outline-none" title="Lihat Galeri Video Dokumentasi Gratia Choir">
+                <!-- Right Column: Gratia Choir Photo Hook (Pure Visual Showcase, No Link) -->
+                <div class="lg:col-span-5 xl:col-span-6 animate-fade-up">
+                    <div class="relative group">
                         <!-- Decorative glow -->
-                        <div class="absolute -inset-2 bg-gradient-to-r from-[#862B7A]/20 via-[#FFBC01]/20 to-[#862B7A]/10 rounded-3xl blur-xl opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                        <div class="absolute -inset-2.5 bg-gradient-to-r from-[#862B7A]/20 via-[#FFBC01]/20 to-[#862B7A]/10 rounded-3xl blur-xl opacity-60 group-hover:opacity-100 transition duration-500"></div>
 
                         <!-- Photo Card Container -->
-                        <div class="interactive-card relative aspect-[3/2] rounded-3xl border border-purple-100 group-hover:border-[#862B7A]/50 bg-white shadow-xl overflow-hidden">
+                        <div class="interactive-card !cursor-default relative aspect-[3/2] rounded-3xl border border-purple-100 group-hover:border-[#862B7A]/40 bg-white shadow-xl overflow-hidden">
                             <img
                                 src="{{ asset('images/hero-gratia-choir.jpg') }}"
                                 alt="Keluarga Besar Gratia Choir - Sing. Bloom. Inspire!"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                                class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
                             >
-                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         </div>
-                    </a>
+                    </div>
                 </div>
             </div>
         </div>
