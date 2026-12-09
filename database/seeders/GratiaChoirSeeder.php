@@ -11,7 +11,7 @@ use App\Models\Profile;
 use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
 
-class LoremIpsumSeeder extends Seeder
+class GratiaChoirSeeder extends Seeder
 {
     public function run(): void
     {

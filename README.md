@@ -35,7 +35,7 @@ DB_PASSWORD=
 ```
 
 ### 2. Migrasi & Seeder Database
-Untuk menjalankan migrasi dan mengisi data placeholder Lorem Ipsum sesuai PRD:
+Untuk menjalankan migrasi dan mengisi data awal website Gratia Choir (`AdminSeeder` & `GratiaChoirSeeder`):
 ```bash
 php artisan migrate:fresh --seed
 ```
