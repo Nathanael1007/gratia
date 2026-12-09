@@ -48,4 +48,23 @@ class GalleryItem extends Model implements HasMedia
 
         return null;
     }
+
+    public function getPerformanceYearAttribute(): ?int
+    {
+        $source = ($this->category ?? '') . ' ' . ($this->title ?? '');
+        if (preg_match('/\b(19\d{2}|20\d{2})\b/', $source, $matches)) {
+            return (int) $matches[1];
+        }
+
+        return null;
+    }
+
+    public function getEventLabelAttribute(): ?string
+    {
+        if (! $this->category) {
+            return null;
+        }
+
+        return preg_replace('/^\s*(?:19\d{2}|20\d{2})\s*[•\-–|]\s*/u', '', $this->category) ?: $this->category;
+    }
 }
