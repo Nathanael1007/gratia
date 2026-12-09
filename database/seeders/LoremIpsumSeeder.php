@@ -196,7 +196,7 @@ class LoremIpsumSeeder extends Seeder
             ],
         ]);
 
-        // Gallery Items (Photos and 12 official YouTube videos ordered by performance year)
+        // Gallery Items (12 official YouTube videos ordered by performance year)
         GalleryItem::insert([
             [
                 'title' => 'Don’t Stop Me Now (Queen)',
@@ -326,28 +326,6 @@ class LoremIpsumSeeder extends Seeder
                 'youtube_url' => 'https://youtu.be/jzolOfo4r1w',
                 'is_featured' => true,
                 'order' => 12,
-                'is_published' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'title' => 'Latihan Rutin Sesi Vokal',
-                'type' => 'photo',
-                'category' => 'Latihan',
-                'youtube_url' => null,
-                'is_featured' => false,
-                'order' => 13,
-                'is_published' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'title' => 'Behind The Scenes Gladi Resik',
-                'type' => 'photo',
-                'category' => 'Behind the Scenes',
-                'youtube_url' => null,
-                'is_featured' => false,
-                'order' => 14,
                 'is_published' => true,
                 'created_at' => now(),
                 'updated_at' => now(),

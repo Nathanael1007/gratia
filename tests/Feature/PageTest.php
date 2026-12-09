@@ -116,7 +116,7 @@ test('halaman dokumentasi merespons 200 ok', function () {
 
     $response->assertStatus(200);
     $response->assertSee('Dokumentasi');
-    $response->assertSee('Galeri Pertunjukan');
+    $response->assertSee('Galeri Video Penampilan');
 });
 
 test('halaman sitemap xml dapat diakses', function () {

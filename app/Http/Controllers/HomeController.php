@@ -75,23 +75,17 @@ class HomeController extends Controller
     }
 
     /**
-     * Dokumentasi – Galeri foto & video.
+     * Dokumentasi – Galeri video penampilan.
      */
     public function dokumentasi(): View
     {
         $settings = SiteSetting::pluck('value', 'key');
-
-        $photos = GalleryItem::published()
-            ->photos()
-            ->orderBy('order')
-            ->with('media')
-            ->get();
 
         $videos = GalleryItem::published()
             ->videos()
             ->orderBy('order')
             ->get();
 
-        return view('pages.dokumentasi', compact('settings', 'photos', 'videos'));
+        return view('pages.dokumentasi', compact('settings', 'videos'));
     }
 }

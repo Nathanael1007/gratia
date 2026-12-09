@@ -162,10 +162,10 @@
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                         </div>
                         <h3 class="font-['Playfair_Display'] text-xl font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors mb-2">
-                            Dokumentasi Galeri
+                            Galeri Video
                         </h3>
                         <p class="text-xs sm:text-sm text-[#6B6B6B] leading-relaxed">
-                            Koleksi rekaman video penampilan konser dan foto-foto dokumentasi kegiatan Gratia Choir.
+                            Koleksi rekaman video penampilan konser dan kompetisi resmi Gratia Choir.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#862B7A]">
