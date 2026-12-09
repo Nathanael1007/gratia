@@ -16,7 +16,7 @@
                 <h3 class="font-['Playfair_Display'] text-2xl font-bold text-[#1A1A1A] mt-6">Gratia Choir</h3>
                 <p class="text-sm text-[#862B7A] font-medium italic mt-1">"{{ $settings['tagline'] ?? 'Singing for His Grace' }}"</p>
                 <p class="text-sm text-[#6B6B6B] mt-3 leading-relaxed">
-                    Unit Kegiatan Mahasiswa Paduan Suara Mahasiswa Universitas Katolik Soegijapranata (SCU), Semarang. Wadah pengembangan talenta vokal dan musikalitas berkarakter.
+                    Unit Kegiatan Mahasiswa Paduan Suara Mahasiswa Universitas Katolik Soegijapranata (SCU), Semarang.
                 </p>
             </div>
 
@@ -30,18 +30,12 @@
                     <li><a href="{{ route('prestasi') }}" class="hover:text-[#862B7A] transition-colors">Prestasi & Milestone</a></li>
                     <li><a href="{{ route('dokumentasi') }}" class="hover:text-[#862B7A] transition-colors">Galeri Dokumentasi</a></li>
                     <li><a href="{{ route('home') }}#kontak" class="hover:text-[#862B7A] transition-colors">Contact Person</a></li>
-                    <li>
-                        <a href="{{ $settings['instagram'] ?? 'https://www.instagram.com/gratiachoir' }}" target="_blank" rel="noopener noreferrer" class="hover:text-[#862B7A] transition-colors inline-flex items-center gap-1.5 text-[#862B7A] font-semibold">
-                            <span>Instagram @gratiachoir</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                    </li>
                 </ul>
             </div>
 
             <!-- Address & Socials -->
             <div class="md:col-span-4">
-                <h4 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] mb-4">Sekretariat & Jejaring</h4>
+                <h4 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] mb-4">Sekretariat & Sosial Media</h4>
                 @if(!empty($settings['address']))
                     <a href="{{ $settings['maps_url'] ?? 'https://maps.app.goo.gl/eqiMsU9sfngkr9ow7' }}" target="_blank" rel="noopener noreferrer" class="text-sm text-[#6B6B6B] hover:text-[#862B7A] transition-colors leading-relaxed mb-4 flex items-start gap-2 group">
                         <svg class="w-5 h-5 text-[#862B7A] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,8 +60,7 @@
         </div>
 
         <div class="mt-12 pt-8 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between text-xs text-[#6B6B6B] gap-4">
-            <p>&copy; {{ date('Y') }} UKM Gratia Choir &bull; Universitas Katolik Soegijapranata. Hak Cipta Dilindungi.</p>
-            <p>Dibangun dengan Laravel Framework & Tailwind CSS</p>
+            <p>&copy; {{ date('Y') }} UKM Gratia Choir &bull; Universitas Katolik Soegijapranata. All rights reserved.</p>
         </div>
     </div>
 </footer>

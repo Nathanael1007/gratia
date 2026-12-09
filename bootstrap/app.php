@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\ErrorReportingService;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,4 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        $exceptions->reportable(function (\Throwable $e): void {
+            app(ErrorReportingService::class)->report($e);
+        });
     })->create();

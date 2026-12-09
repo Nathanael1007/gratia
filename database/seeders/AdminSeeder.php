@@ -15,6 +15,7 @@ class AdminSeeder extends Seeder
             [
                 'name' => 'Admin Gratia Choir',
                 'password' => Hash::make('password'),
+                'role' => 'admin',
             ]
         );
     }

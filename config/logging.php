@@ -73,6 +73,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'error_reporting' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/error-reporting.log'),
+            'level' => env('LOG_LEVEL', 'warning'),
+            'days' => env('LOG_DAILY_DAYS', 30),
+            'replace_placeholders' => true,
+        ],
+
         'monthly' => [
             'driver' => 'monthly',
             'path' => storage_path('logs/laravel.log'),

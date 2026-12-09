@@ -28,9 +28,23 @@
         </h3>
 
         @if($achievement->description)
-            <p class="text-sm text-[#6B6B6B] mt-2 leading-relaxed">
-                {{ $achievement->description }}
-            </p>
+            @php
+                $lines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $achievement->description))));
+            @endphp
+            @if(count($lines) > 1)
+                <ul class="mt-3 space-y-1.5 text-sm text-[#6B6B6B] leading-relaxed">
+                    @foreach($lines as $line)
+                        <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>{{ preg_replace('/^[•\-\*]\s*/u', '', $line) }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="text-sm text-[#6B6B6B] mt-2 leading-relaxed">
+                    {{ preg_replace('/^[•\-\*]\s*/u', '', $lines[0] ?? $achievement->description) }}
+                </p>
+            @endif
         @endif
     </div>
 

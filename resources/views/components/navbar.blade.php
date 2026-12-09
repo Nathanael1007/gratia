@@ -30,7 +30,7 @@
                 </a>
                 <a href="{{ route('prestasi') }}"
                    class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('prestasi') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
-                    Prestasi & Linimasa
+                    Prestasi & Milestone
                 </a>
                 <a href="{{ route('dokumentasi') }}"
                    class="nav-link py-1 relative transition-all active:scale-95 {{ request()->routeIs('dokumentasi') ? 'text-[#862B7A] font-bold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]' : 'text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5' }}">
@@ -68,7 +68,7 @@
             <a href="{{ route('home') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('home') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Beranda</a>
             <a href="{{ route('tentang') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('tentang') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Tentang Kami</a>
             <a href="{{ route('struktur') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('struktur') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Struktur Organisasi</a>
-            <a href="{{ route('prestasi') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('prestasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Prestasi & Linimasa</a>
+            <a href="{{ route('prestasi') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('prestasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Prestasi & Milestone</a>
             <a href="{{ route('dokumentasi') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('dokumentasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Dokumentasi</a>
             <a href="{{ route('home') }}#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>

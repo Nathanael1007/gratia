@@ -22,9 +22,4 @@ class ContactPerson extends Model
 
         return "https://wa.me/{$number}";
     }
-
-    public function getEmailLinkAttribute(): ?string
-    {
-        return $this->email ? "mailto:{$this->email}" : null;
-    }
 }
