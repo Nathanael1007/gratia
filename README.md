@@ -1,6 +1,6 @@
 # Website Resmi UKM Gratia Choir
 ### Soegijapranata Catholic University (SCU) Semarang
-**Basis Laravel Framework & Filament Admin Panel**
+**Basis Laravel 13 Framework & Filament v5 Admin Panel**
 
 Website resmi untuk Unit Kegiatan Mahasiswa (UKM) Paduan Suara **Gratia Choir** Universitas Katolik Soegijapranata dengan tagline *"Singing for His Grace"*.
 
@@ -8,22 +8,51 @@ Website resmi untuk Unit Kegiatan Mahasiswa (UKM) Paduan Suara **Gratia Choir** 
 
 ## 🛠 Tech Stack
 
-- **Backend**: Laravel 12 (PHP 8.4+)
+- **Backend**: Laravel 13 (PHP 8.4+)
 - **Admin Panel / CMS**: Filament v5
-- **Frontend / Rendering**: Blade + Livewire + Alpine.js
+- **Frontend / Rendering**: Blade + Livewire + Vanilla JS interaktif
 - **Styling**: Tailwind CSS + Vite
 - **Smooth Scroll & Animation**: Lenis + GSAP ScrollTrigger
+- **Security**: CSP Strict (`script-src 'self'`), Security Headers Middleware (MDN HTTP Observatory **A+ 145/100**)
 - **Media Management**: Spatie Laravel Media Library
-- **SEO & Sitemap**: Spatie Laravel Sitemap + Open Graph + Schema.org (MusicGroup)
-- **Database**: MySQL 8 (Laragon)
-- **Testing**: Pest PHP
-- **Code Quality**: Laravel Pint (PSR-12)
+- **SEO & Sitemap**: Spatie Laravel Sitemap + Open Graph + Schema.org (`MusicGroup`)
+- **Database**: MySQL 8 (Laragon) + Audit Log & Database-Level Trigger Error Logging
+- **Deployment**: Vercel Static Mirror (`https://gratia-nine.vercel.app`) & Laravel Production Server
+- **Testing & Quality**: Pest PHP + PHPStan + Laravel Pint (PSR-12)
+
+---
+
+## 👥 Sistem 3 Role & Dasbor Masing-Masing
+
+Aplikasi menerapkan **Role-Based Access Control (RBAC)** dengan 3 role berbeda beserta dasbor khusus untuk setiap role:
+
+| Role | Nilai `role` | Hak Akses & Fitur | Dasbor |
+|---|---|---|---|
+| **Guest (Read-Only)** | `guest` (tanpa login) | Hanya dapat melihat website publik dan berinteraksi di sisi tampilan (filter prestasi, bagan struktur organisasi, pemutar video YouTube, feed Instagram, CTA WhatsApp) tanpa method mutasi dan tanpa perlu login. Akun `guest` atau `member` ditolak masuk `/admin` (`403 Forbidden`). | **Portal Publik Gratia Choir (`/`)** |
+| **Admin Konten** | `admin` | Login ke panel admin dan mengelola fitur **Prestasi** (`AchievementResource`) serta **Dokumentasi Video** (`GalleryItemResource`). Menu sistem lain (Profil, Pengurus, Narahubung, Pengaturan, User, Log Aktivitas) disembunyikan dan diblokir (`403 Forbidden`). | **Dasbor Admin Konten (`/admin`)** — Ringkasan jumlah Prestasi & Video, tombol cepat `+ Tambah Prestasi` & `+ Tambah Dokumentasi`, serta daftar konten terbaru. |
+| **Super-Admin** | `super_admin` | Kontrol penuh seluruh CMS (Prestasi, Dokumentasi Video, Profil, Struktur Organisasi, Narahubung, Pengaturan Situs), **Manajemen Pengguna** (`UserResource`), serta **Log Aktivitas Admin** (`AdminActivityLogResource`). | **Dasbor Super-Admin (`/admin`)** — Statistik keamanan, widget **Riwayat Login Admin** (siapa yang login sebagai Admin, email, waktu, IP), dan widget **Aktivitas Fitur Admin** (`CREATE`, `UPDATE`, `DELETE` pada Prestasi & Dokumentasi). |
+
+### Audit Trail & Monitoring Otomatis
+- **Pelacakan Login (`LogAdminLogin`)**: Setiap login dari `admin` maupun `super_admin` otomatis tercatat ke tabel `admin_activity_logs` dengan event `LOGIN`, fitur `Autentikasi`, alamat IP, dan timestamp.
+- **Pelacakan Aktivitas Model (`AdminActivityObserver`)**: Setiap aksi `CREATE`, `UPDATE` (termasuk selisih atribut `old` -> `new`), dan `DELETE` yang dilakukan Admin di panel tercatat otomatis ke `admin_activity_logs` dan tampil real-time di Dasbor Super-Admin.
+
+---
+
+## 🔐 Akun Default (Seeder)
+
+| Role | URL Login | Email | Password |
+|---|---|---|---|
+| **Super-Admin** | `/admin/login` | `superadmin@gratiachoir.com` | `password` |
+| **Admin Konten** | `/admin/login` | `admin@gratiachoir.com` | `password` |
+| **Guest** | *(Tidak perlu login)* | — | — |
+
+*Disarankan untuk segera mengganti password akun default setelah deployment pertama kali.*
 
 ---
 
 ## 🚀 Panduan Instalasi & Menjalankan di Lokal (Laragon)
 
-### 1. Kredensial Database (.env)
+### 1. Kredensial Database (`.env`)
 Project ini telah dikonfigurasi untuk terhubung ke MySQL Laragon:
 ```env
 DB_CONNECTION=mysql
@@ -35,7 +64,7 @@ DB_PASSWORD=
 ```
 
 ### 2. Migrasi & Seeder Database
-Untuk menjalankan migrasi dan mengisi data awal website Gratia Choir (`AdminSeeder` & `GratiaChoirSeeder`):
+Untuk menjalankan migrasi (termasuk tabel `admin_activity_logs` & trigger error log) dan mengisi data awal (`AdminSeeder` & `GratiaChoirSeeder`):
 ```bash
 php artisan migrate:fresh --seed
 ```
@@ -50,66 +79,56 @@ npm run build
 ```
 
 ### 4. Menjalankan Aplikasi
-Buka virtual host Laragon di browser:
-- **Website Publik**: [http://ip-klien.test](http://ip-klien.test) (atau `php artisan serve` di [http://127.0.0.1:8000](http://127.0.0.1:8000))
-- **Sitemap XML**: [http://ip-klien.test/sitemap.xml](http://ip-klien.test/sitemap.xml)
-- **Admin Panel**: [http://ip-klien.test/admin](http://ip-klien.test/admin)
+Buka virtual host Laragon atau Laravel dev server di browser:
+- **Dasbor Guest (Publik Read-Only)**: `http://127.0.0.1:8000/`
+- **Sitemap XML**: `http://127.0.0.1:8000/sitemap.xml`
+- **Panel & Dasbor Admin / Super-Admin**: `http://127.0.0.1:8000/admin/login`
 
 ---
 
-## 🔐 Akun Admin Default
+## 📂 Struktur Fitur & Manajemen Konten di Filament
 
-| Field | Nilai Default |
-|---|---|
-| **URL Login** | `/admin/login` |
-| **Email** | `admin@gratiachoir.com` |
-| **Password** | `password` |
-
-*Disarankan untuk segera mengganti password setelah pertama kali login.*
-
----
-
-## 📂 Struktur Section & Manajemen Konten di Filament
-
-1. **Hero**: Menampilkan logo resmi Gratia Choir, tagline *"Singing for His Grace"*, dan tombol CTA smooth scroll.
-2. **Sejarah**: Dikelola di menu **Profiles** (bagian: `history`).
-3. **Profil, Visi & Misi**: Dikelola di menu **Profiles** (`profile`, `vision`, `mission`).
-4. **Struktur Organisasi**: Dikelola di menu **Org Members**. Dilengkapi pemilihan atasan (`parent_id`) untuk membentuk bagan hierarki pohon (*tree*) satu periode aktif. Pada mobile otomatis menjadi daftar bertingkat/accordion yang dapat dilipat.
-5. **Prestasi (Achievements)**: Dikelola di menu **Achievements**. Dilengkapi filter instan Nasional / Internasional, counter animasi, foto piagam, dan peringkat.
-6. **Milestone**: Dikelola di menu **Milestones**. Menampilkan linimasa vertikal bersejarah dengan penanda tahun emas.
-7. **Galeri (Foto & Video)**: Dikelola di menu **Gallery Items**. Mendukung foto (media library) dan embed YouTube (lazy-load mode privasi).
-8. **Contact Person**: Dikelola di menu **Contact People**. Menyediakan tombol langsung WhatsApp (`wa.me`) dan email (`mailto:`) tanpa formulir pengunjung.
-9. **Pengaturan Situs**: Dikelola di menu **Site Settings** (tagline, label periode aktif `org_period`, link Instagram, YouTube, alamat, embed Google Maps).
-10. **Footer**: Menampilkan logo Gratia Choir dan logo Soegijapranata Catholic University berdampingan di atas latar terang `#F7F5F8` agar warna ungu kedua logo tetap terbaca jernih.
+1. **Dasbor Dinamis per Role (`/admin`)**: Otomatis menampilkan **Dasbor Admin Konten** untuk role `admin` dan **Dasbor Super-Admin** untuk role `super_admin`.
+2. **Prestasi (`Achievements`)** *(Admin & Super-Admin)*: Kelola penghargaan Nasional & Internasional, tingkat, penyelenggara, peringkat, foto piagam, dan status publikasi.
+3. **Dokumentasi Video (`Gallery Items`)** *(Admin & Super-Admin)*: Kelola galeri video penampilan YouTube dengan urutan tampil dan caption.
+4. **Profil, Sejarah, Visi & Misi (`Profiles`)** *(Super-Admin)*: Konten halaman Tentang Kami (`history`, `profile`, `vision`, `mission`).
+5. **Struktur Organisasi (`Org Members`)** *(Super-Admin)*: Kelola bagan pohon hierarki pengurus periode aktif (`parent_id`).
+6. **Narahubung (`Contact People`)** *(Super-Admin)*: Kelola tombol kontak WhatsApp pengurus.
+7. **Pengaturan Situs (`Site Settings`)** *(Super-Admin)*: Kelola tagline, link Instagram, YouTube, alamat kampus, dan embed Google Maps.
+8. **Log Aktivitas Admin (`Admin Activity Logs`)** *(Super-Admin)*: Tabel read-only riwayat login Admin dan seluruh kegiatan `CREATE` / `UPDATE` / `DELETE` beserta filter per jenis aksi, fitur, dan role.
+9. **Manajemen Pengguna (`Users`)** *(Super-Admin)*: Kelola akun `guest`, `admin`, dan `super_admin`.
 
 ---
 
 ## 🧪 Testing
 
-Jalankan test suite menggunakan Pest:
+Jalankan seluruh test suite menggunakan Pest PHP:
 ```bash
 php artisan test
 ```
 
-Semua 8 unit & feature tests mencakup:
-- Response 200 halaman publik
-- Filter konten draft vs `is_published`
-- Pengurutan data milestone sesuai urutan
-- Hierarki org chart (pembina dan ketua)
-- Ketersediaan endpoint `/sitemap.xml`
-- Akses halaman login admin `/admin/login`
+Cakupan pengujian meliputi:
+- Akses Guest Read-Only di halaman publik dan penolakan akses panel admin (`403` / redirect `/admin/login`)
+- Otorisasi 3-role (`guest`/`member` vs `admin` vs `super_admin`) pada seluruh halaman & resource Filament
+- Verifikasi pencatatan otomatis log `LOGIN` admin serta log `CREATE`, `UPDATE`, `DELETE` pada fitur Prestasi & Dokumentasi Video
+- Rendering dasbor khusus `Dasbor Admin Konten` vs `Dasbor Super-Admin`
+- Ketersediaan endpoint `/sitemap.xml`, hierarki org chart, filter prestasi published, dan pelaporan error sistem
 
 ---
 
-## 📦 Checklist Deployment ke Server Produksi
+## 📦 Export Statis Vercel & Deployment Produksi
 
-- [ ] Pastikan PHP versi 8.3+ terpasang dengan ekstensi: `pdo_mysql`, `mbstring`, `fileinfo`, `gd`, `openssl`.
-- [ ] Konfigurasi `.env` produksi:
-  - `APP_ENV=production`
-  - `APP_DEBUG=false`
-  - `APP_URL=https://domain-resmi.ac.id`
-  - Kredensial database MySQL produksi.
-- [ ] Jalankan perintah optimasi produksi:
+Untuk memperbarui build statis Vercel (`dist/`):
+```bash
+npm run build
+php scripts/export-static.php
+node scripts/prepare-vercel.mjs
+```
+
+Checklist deployment server Laravel penuh:
+- [ ] Pastikan PHP 8.4+ terpasang dengan ekstensi: `pdo_mysql`, `mbstring`, `fileinfo`, `gd`, `openssl`.
+- [ ] Konfigurasi `.env` produksi (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, database MySQL).
+- [ ] Jalankan optimasi produksi:
   ```bash
   composer install --no-dev --optimize-autoloader
   npm run build
@@ -117,5 +136,4 @@ Semua 8 unit & feature tests mencakup:
   php artisan storage:link
   php artisan optimize
   ```
-- [ ] Pasang SSL Certificate (HTTPS / Let's Encrypt).
-- [ ] Setup scheduled backup untuk database dan direktori `storage/app/public`.
+- [ ] Pasang SSL Certificate (HTTPS) dan jadwalkan backup database serta `storage/app/public`.

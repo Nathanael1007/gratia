@@ -18,7 +18,14 @@ class OrgMemberResource extends Resource
 {
     protected static ?string $model = OrgMember::class;
 
+    protected static ?string $navigationLabel = 'Struktur Organisasi';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->isSuperAdmin() ?? false;
+    }
 
     public static function form(Schema $schema): Schema
     {

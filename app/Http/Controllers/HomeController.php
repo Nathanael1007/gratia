@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Achievement;
-use App\Models\ContactPerson;
 use App\Models\GalleryItem;
 use App\Models\OrgMember;
 use App\Models\Profile;
@@ -31,7 +30,7 @@ class HomeController extends Controller
 
         $history = Profile::published()->section('history')->first();
         $profile = Profile::published()->section('profile')->first();
-        $vision  = Profile::published()->section('vision')->first();
+        $vision = Profile::published()->section('vision')->first();
         $missions = Profile::published()->section('mission')->orderBy('order')->get();
 
         return view('pages.tentang', compact(

@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Achievement;
 use App\Models\ContactPerson;
 use App\Models\GalleryItem;
-use App\Models\OrgMember;
 use App\Models\Profile;
 use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
@@ -67,7 +66,7 @@ class GratiaChoirSeeder extends Seeder
             [
                 'title' => 'European Grand Prix for Choral Singing (EGP) 2026',
                 'year' => 2026,
-                'description' => "Finalist European Grand Prix 2026 in Maribor, Slovenia",
+                'description' => 'Finalist European Grand Prix 2026 in Maribor, Slovenia',
                 'level' => 'internasional',
                 'organizer' => 'Maribor, Slovenia',
                 'rank' => 'Finalist European Grand Prix 2026',
@@ -348,4 +347,3 @@ class GratiaChoirSeeder extends Seeder
         ]);
     }
 }
-

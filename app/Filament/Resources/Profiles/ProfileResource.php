@@ -18,7 +18,14 @@ class ProfileResource extends Resource
 {
     protected static ?string $model = Profile::class;
 
+    protected static ?string $navigationLabel = 'Profil & Tentang';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->isSuperAdmin() ?? false;
+    }
 
     public static function form(Schema $schema): Schema
     {

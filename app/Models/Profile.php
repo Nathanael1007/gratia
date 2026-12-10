@@ -22,4 +22,3 @@ class Profile extends Model
         return $query->where('section', $section);
     }
 }
-

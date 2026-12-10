@@ -51,7 +51,7 @@ class GalleryItem extends Model implements HasMedia
 
     public function getPerformanceYearAttribute(): ?int
     {
-        $source = ($this->category ?? '') . ' ' . ($this->title ?? '');
+        $source = ($this->category ?? '').' '.($this->title ?? '');
         if (preg_match('/\b(19\d{2}|20\d{2})\b/', $source, $matches)) {
             return (int) $matches[1];
         }

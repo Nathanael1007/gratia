@@ -11,6 +11,15 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
+            ['email' => 'superadmin@gratiachoir.com'],
+            [
+                'name' => 'Super Admin Gratia Choir',
+                'password' => Hash::make('password'),
+                'role' => 'super_admin',
+            ]
+        );
+
+        User::updateOrCreate(
             ['email' => 'admin@gratiachoir.com'],
             [
                 'name' => 'Admin Gratia Choir',
@@ -20,4 +29,3 @@ class AdminSeeder extends Seeder
         );
     }
 }
-
