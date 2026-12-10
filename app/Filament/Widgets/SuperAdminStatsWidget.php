@@ -3,10 +3,10 @@
 namespace App\Filament\Widgets;
 
 use App\Filament\Resources\AdminActivityLogs\AdminActivityLogResource;
+use App\Filament\Resources\DatabaseLogs\DatabaseLogResource;
 use App\Filament\Resources\Users\UserResource;
-use App\Models\Achievement;
 use App\Models\AdminActivityLog;
-use App\Models\GalleryItem;
+use App\Models\DatabaseLog;
 use App\Models\User;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
@@ -16,7 +16,7 @@ class SuperAdminStatsWidget extends StatsOverviewWidget
 {
     protected static ?bool $isLazyLoaded = false;
 
-    protected ?string $heading = 'Monitoring Keamanan & Aktivitas Admin';
+    protected ?string $heading = 'Monitoring Keamanan, Aktivitas Admin & Sinkronisasi Trigger Database';
 
     public static function canView(): bool
     {
@@ -34,7 +34,7 @@ class SuperAdminStatsWidget extends StatsOverviewWidget
             ->count();
 
         $adminUsersCount = User::where('role', 'admin')->count();
-        $publishedTotal = Achievement::where('is_published', true)->count() + GalleryItem::where('is_published', true)->count();
+        $totalTriggerLogs = DatabaseLog::count();
 
         return [
             Stat::make('Akun Admin Konten', $adminUsersCount)
@@ -52,10 +52,11 @@ class SuperAdminStatsWidget extends StatsOverviewWidget
                 ->descriptionIcon(Heroicon::OutlinedClipboardDocumentList)
                 ->color('warning')
                 ->url(AdminActivityLogResource::getUrl('index')),
-            Stat::make('Konten Publik Aktif', $publishedTotal)
-                ->description('Total Prestasi + Dokumentasi tayang')
-                ->descriptionIcon(Heroicon::OutlinedShieldCheck)
-                ->color('success'),
+            Stat::make('Log Trigger Tersinkron', $totalTriggerLogs)
+                ->description('Seluruh log & mutasi tercatat via SQL Trigger')
+                ->descriptionIcon(Heroicon::OutlinedCircleStack)
+                ->color('success')
+                ->url(DatabaseLogResource::getUrl('index')),
         ];
     }
 }

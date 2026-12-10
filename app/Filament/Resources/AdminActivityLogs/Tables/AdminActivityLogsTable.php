@@ -53,6 +53,12 @@ class AdminActivityLogsTable
                     ->label('Keterangan Aktivitas')
                     ->wrap()
                     ->searchable(),
+                TextColumn::make('triggerLog.id')
+                    ->label('Sinkron Trigger')
+                    ->badge()
+                    ->placeholder('Pending')
+                    ->formatStateUsing(fn ($state): string => $state ? "Trigger #{$state}" : 'Pending')
+                    ->color(fn ($state): string => $state ? 'success' : 'gray'),
                 TextColumn::make('ip_address')
                     ->label('IP')
                     ->toggleable(isToggledHiddenByDefault: true),

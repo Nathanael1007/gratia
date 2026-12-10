@@ -26,6 +26,7 @@ class AdminActivityFeedWidget extends TableWidget
             ->heading('Aktivitas Kegiatan Admin pada Fitur (Prestasi, Dokumentasi, dll)')
             ->query(
                 AdminActivityLog::query()
+                    ->with('triggerLog')
                     ->whereIn('event', ['CREATE', 'UPDATE', 'DELETE'])
                     ->orderByDesc('occurred_at')
                     ->limit(10)
@@ -49,6 +50,12 @@ class AdminActivityFeedWidget extends TableWidget
                     ->label('Fitur')
                     ->badge()
                     ->color('primary'),
+                TextColumn::make('triggerLog.id')
+                    ->label('Sinkron Trigger')
+                    ->badge()
+                    ->placeholder('Pending')
+                    ->formatStateUsing(fn ($state): string => $state ? "Trigger #{$state}" : 'Pending')
+                    ->color(fn ($state): string => $state ? 'success' : 'gray'),
                 TextColumn::make('description')
                     ->label('Kegiatan yang Dilakukan')
                     ->wrap(),

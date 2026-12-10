@@ -4,11 +4,13 @@ namespace App\Filament\Pages;
 
 use App\Filament\Resources\Achievements\AchievementResource;
 use App\Filament\Resources\AdminActivityLogs\AdminActivityLogResource;
+use App\Filament\Resources\DatabaseLogs\DatabaseLogResource;
 use App\Filament\Resources\GalleryItems\GalleryItemResource;
 use App\Filament\Resources\Users\UserResource;
 use App\Filament\Widgets\AdminActivityFeedWidget;
 use App\Filament\Widgets\AdminLoginHistoryWidget;
 use App\Filament\Widgets\AdminStatsWidget;
+use App\Filament\Widgets\DatabaseTriggerLogWidget;
 use App\Filament\Widgets\RecentAchievementsWidget;
 use App\Filament\Widgets\RecentGalleryVideosWidget;
 use App\Filament\Widgets\SuperAdminStatsWidget;
@@ -36,7 +38,7 @@ class Dashboard extends BaseDashboard
         $user = auth()->user();
 
         if ($user?->isSuperAdmin()) {
-            return 'Monitoring login Admin, audit aktivitas perubahan konten Prestasi & Dokumentasi, serta kontrol penuh sistem.';
+            return 'Monitoring login Admin, aktivitas fitur konten, serta sinkronisasi penuh dengan Database SQL Trigger.';
         }
 
         return 'Kelola publikasi Prestasi dan Dokumentasi Video Gratia Choir.';
@@ -49,10 +51,15 @@ class Dashboard extends BaseDashboard
         if ($user?->isSuperAdmin()) {
             return [
                 Action::make('activity_logs')
-                    ->label('Buka Log Aktivitas Lengkap')
+                    ->label('Log Aktivitas Admin')
                     ->icon(Heroicon::OutlinedClipboardDocumentList)
                     ->color('primary')
                     ->url(AdminActivityLogResource::getUrl('index')),
+                Action::make('trigger_logs')
+                    ->label('Log Trigger Database')
+                    ->icon(Heroicon::OutlinedCircleStack)
+                    ->color('gray')
+                    ->url(DatabaseLogResource::getUrl('index')),
                 Action::make('manage_users')
                     ->label('Kelola Pengguna')
                     ->icon(Heroicon::OutlinedUsers)
@@ -85,6 +92,7 @@ class Dashboard extends BaseDashboard
                 SuperAdminStatsWidget::class,
                 AdminLoginHistoryWidget::class,
                 AdminActivityFeedWidget::class,
+                DatabaseTriggerLogWidget::class,
             ];
         }
 

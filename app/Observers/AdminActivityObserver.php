@@ -104,11 +104,11 @@ class AdminActivityObserver
     {
         return match (true) {
             $model instanceof Achievement => trim("{$model->title} ({$model->year})"),
-            $model instanceof GalleryItem => (string) ($model->caption ?: "Video #{$model->getKey()}"),
+            $model instanceof GalleryItem => (string) ($model->title ?: "Video #{$model->getKey()}"),
             $model instanceof Profile => (string) ($model->title ?: "Profil #{$model->getKey()}"),
             $model instanceof OrgMember => (string) ($model->name ?: "Pengurus #{$model->getKey()}"),
             $model instanceof ContactPerson => (string) ($model->name ?: "Narahubung #{$model->getKey()}"),
-            $model instanceof SiteSetting => (string) ($model->label ?: $model->key),
+            $model instanceof SiteSetting => (string) $model->key,
             $model instanceof User => "{$model->name} ({$model->email})",
             default => class_basename($model)." #{$model->getKey()}",
         };

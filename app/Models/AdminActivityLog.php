@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class AdminActivityLog extends Model
 {
@@ -38,5 +39,11 @@ class AdminActivityLog extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function triggerLog(): HasOne
+    {
+        return $this->hasOne(DatabaseLog::class, 'record_id', 'id')
+            ->where('table_name', 'admin_activity_logs');
     }
 }

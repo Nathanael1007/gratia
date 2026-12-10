@@ -21,9 +21,10 @@ class AdminLoginHistoryWidget extends TableWidget
     public function table(Table $table): Table
     {
         return $table
-            ->heading('Riwayat Login Admin (Siapa Saja yang Masuk Sebagai Admin)')
+            ->heading('Riwayat Login Admin (Tersinkronisasi dengan Trigger Database)')
             ->query(
                 AdminActivityLog::query()
+                    ->with('triggerLog')
                     ->where('event', 'LOGIN')
                     ->orderByDesc('occurred_at')
                     ->limit(8)
@@ -42,6 +43,12 @@ class AdminLoginHistoryWidget extends TableWidget
                     ->color(fn (string $state): string => $state === 'super_admin' ? 'danger' : 'warning'),
                 TextColumn::make('ip_address')
                     ->label('Alamat IP'),
+                TextColumn::make('triggerLog.id')
+                    ->label('Sinkron Trigger')
+                    ->badge()
+                    ->placeholder('Pending')
+                    ->formatStateUsing(fn ($state): string => $state ? "Trigger #{$state}" : 'Pending')
+                    ->color(fn ($state): string => $state ? 'success' : 'gray'),
                 TextColumn::make('description')
                     ->label('Detail')
                     ->wrap(),

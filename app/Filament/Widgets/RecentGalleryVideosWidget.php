@@ -26,13 +26,16 @@ class RecentGalleryVideosWidget extends TableWidget
         return $table
             ->heading('Daftar Dokumentasi Video Terbaru')
             ->query(
-                GalleryItem::query()->orderByDesc('sort_order')->orderByDesc('id')->limit(5)
+                GalleryItem::query()->orderBy('order')->orderByDesc('id')->limit(5)
             )
             ->columns([
-                TextColumn::make('caption')
+                TextColumn::make('title')
                     ->label('Judul Video Dokumentasi')
-                    ->limit(60),
-                TextColumn::make('video_url')
+                    ->limit(50),
+                TextColumn::make('category')
+                    ->label('Kategori / Tahun')
+                    ->badge(),
+                TextColumn::make('youtube_url')
                     ->label('Tautan YouTube')
                     ->limit(40),
                 IconColumn::make('is_published')
