@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Achievement;
-use App\Models\Milestone;
 use App\Models\OrgMember;
 use App\Models\Profile;
 use App\Models\SiteSetting;
@@ -61,27 +60,28 @@ test('hanya konten is_published yang tampil di halaman publik', function () {
     $response->assertDontSee('Prestasi Rahasia Belum Terbit');
 });
 
-test('urutan milestone ditampilkan secara berurutan sesuai order', function () {
+test('halaman prestasi menampilkan prestasi berdasarkan tahun terbaru tanpa section milestone', function () {
     SiteSetting::set('tagline', 'Singing for His Grace');
 
-    Milestone::create([
-        'year' => 2020,
-        'title' => 'Milestone Pertama',
-        'order' => 1,
+    Achievement::create([
+        'title' => 'Kompetisi Tahun 2023',
+        'year' => 2023,
+        'level' => 'internasional',
         'is_published' => true,
     ]);
 
-    Milestone::create([
-        'year' => 2024,
-        'title' => 'Milestone Kedua',
-        'order' => 2,
+    Achievement::create([
+        'title' => 'Kompetisi Tahun 2025',
+        'year' => 2025,
+        'level' => 'internasional',
         'is_published' => true,
     ]);
 
     $response = $this->get('/prestasi');
 
     $response->assertStatus(200);
-    $response->assertSeeInOrder(['Milestone Pertama', 'Milestone Kedua']);
+    $response->assertSeeInOrder(['Kompetisi Tahun 2025', 'Kompetisi Tahun 2023']);
+    $response->assertDontSee('Milestone Bersejarah');
 });
 
 test('tree organisasi tampil dengan hierarki pembina dan ketua', function () {

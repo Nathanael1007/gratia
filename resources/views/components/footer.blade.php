@@ -27,7 +27,7 @@
                     <li><a href="{{ route('home') }}" class="hover:text-[#862B7A] transition-colors">Beranda</a></li>
                     <li><a href="{{ route('tentang') }}" class="hover:text-[#862B7A] transition-colors">Sejarah, Profil, Visi & Misi</a></li>
                     <li><a href="{{ route('struktur') }}" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a></li>
-                    <li><a href="{{ route('prestasi') }}" class="hover:text-[#862B7A] transition-colors">Prestasi & Milestone</a></li>
+                    <li><a href="{{ route('prestasi') }}" class="hover:text-[#862B7A] transition-colors">Prestasi & Penghargaan</a></li>
                     <li><a href="{{ route('dokumentasi') }}" class="hover:text-[#862B7A] transition-colors">Galeri Dokumentasi</a></li>
                     <li><a href="{{ route('home') }}#kontak" class="hover:text-[#862B7A] transition-colors">Contact Person</a></li>
                 </ul>

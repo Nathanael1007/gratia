@@ -41,7 +41,7 @@
                             <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                         <a href="{{ route('prestasi') }}" class="btn-outline text-sm !px-6 !py-3">
-                            <span>Prestasi & Milestone</span>
+                            <span>Prestasi & Penghargaan</span>
                         </a>
                         <a href="#instagram" class="interactive-pill inline-flex items-center gap-1 text-sm font-semibold text-[#862B7A] hover:text-[#6a2260] underline underline-offset-4 ml-1">
                             <span>Instagram & Kontak &darr;</span>
@@ -123,17 +123,17 @@
                     </div>
                 </a>
 
-                <!-- 3. Prestasi & Milestone -->
+                <!-- 3. Prestasi -->
                 <a href="{{ route('prestasi') }}" class="group card interactive-card p-6 bg-white hover:border-[#862B7A] flex flex-col justify-between">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-amber-100 text-[#FFBC01] flex items-center justify-center mb-4 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-colors">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                         </div>
                         <h3 class="font-['Playfair_Display'] text-xl font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors mb-2">
-                            Prestasi & Milestone
+                            Prestasi & Penghargaan
                         </h3>
                         <p class="text-xs sm:text-sm text-[#6B6B6B] leading-relaxed">
-                            Deretan penghargaan nasional & internasional, serta milestone perjalanan bersejarah.
+                            Deretan penghargaan dan rekam jejak kejuaraan nasional maupun internasional Gratia Choir.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-[#862B7A]">

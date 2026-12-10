@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Achievement;
 use App\Models\ContactPerson;
 use App\Models\GalleryItem;
-use App\Models\Milestone;
 use App\Models\OrgMember;
 use App\Models\Profile;
 use App\Models\SiteSetting;
@@ -57,7 +56,7 @@ class HomeController extends Controller
     }
 
     /**
-     * Prestasi, Penghargaan & Milestone.
+     * Prestasi & Penghargaan.
      */
     public function prestasi(): View
     {
@@ -65,13 +64,10 @@ class HomeController extends Controller
 
         $achievements = Achievement::published()
             ->orderByDesc('year')
+            ->orderBy('id')
             ->get();
 
-        $milestones = Milestone::published()
-            ->orderBy('order')
-            ->get();
-
-        return view('pages.prestasi', compact('settings', 'achievements', 'milestones'));
+        return view('pages.prestasi', compact('settings', 'achievements'));
     }
 
     /**

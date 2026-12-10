@@ -37,7 +37,7 @@
     }
     </script>
 
-    <link rel="preload" as="style" href="../build/assets/app-Al5PDF2X.css" /><link rel="modulepreload" as="script" href="../build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="../build/assets/app-Al5PDF2X.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <link rel="preload" as="style" href="../build/assets/app-BrGkN2v0.css" /><link rel="modulepreload" as="script" href="../build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="../build/assets/app-BrGkN2v0.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 </head>
 <body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#862B7A] selection:text-white">
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#862B7A] to-[#FFBC01] z-[60] transition-[width] duration-75 pointer-events-none"></div>
@@ -71,7 +71,7 @@
                 </a>
                 <a href="../prestasi/"
                    class="nav-link py-1 relative transition-all active:scale-95 text-[#862B7A] font-bold after:content-[&#039;&#039;] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#862B7A]">
-                    Prestasi & Milestone
+                    Prestasi
                 </a>
                 <a href="../dokumentasi/"
                    class="nav-link py-1 relative transition-all active:scale-95 text-[#1A1A1A] hover:text-[#862B7A] hover:-translate-y-0.5">
@@ -109,7 +109,7 @@
             <a href="../" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Beranda</a>
             <a href="../tentang/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
             <a href="../struktur/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
-            <a href="../prestasi/" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Prestasi & Milestone</a>
+            <a href="../prestasi/" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Prestasi</a>
             <a href="../dokumentasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
             <a href="../#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
@@ -128,19 +128,19 @@
             <nav class="flex items-center gap-2 text-xs text-[#6B6B6B] mb-4" aria-label="Breadcrumb">
                 <a href="../" class="hover:text-[#862B7A] transition-colors">Beranda</a>
                 <span>/</span>
-                <span class="text-[#862B7A] font-semibold">Prestasi & Milestone</span>
+                <span class="text-[#862B7A] font-semibold">Prestasi</span>
             </nav>
 
             <div class="max-w-3xl">
                 <span class="inline-block px-3 py-1 bg-[#862B7A]/10 text-[#862B7A] text-xs font-semibold rounded-full uppercase tracking-wider mb-3">
-                    Rekam Jejak Kejuaraan & Linimasa
+                    Rekam Jejak Kejuaraan
                 </span>
                 <h1 class="font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1A1A1A] tracking-tight mb-3">
-                    Prestasi, Penghargaan & Milestone
+                    Prestasi & Penghargaan
                 </h1>
                 <div class="w-16 h-1 bg-[#FFBC01] rounded-full mb-4"></div>
                 <p class="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
-                    Koleksi gelar kejuaraan nasional maupun internasional yang dipersembahkan Gratia Choir untuk almamater, serta kilas balik tahun-tahun bersejarah dalam perjalanan kami.
+                    Koleksi gelar kejuaraan nasional maupun internasional yang dipersembahkan Gratia Choir untuk almamater.
                 </p>
             </div>
         </div>
@@ -169,7 +169,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12 animate-fade-up">
                 <button type="button" @click="currentFilter = 'semua'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A]" :class="currentFilter === 'semua' ? 'ring-2 ring-[#862B7A]/30' : ''">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#862B7A]">
-                        <span class="counter" data-target="6">0</span>
+                        <span class="counter" data-target="11">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Total Prestasi</p>
                 </button>
@@ -181,7 +181,7 @@
                 </button>
                 <button type="button" @click="currentFilter = 'internasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]" :class="currentFilter === 'internasional' ? 'ring-2 ring-[#FFBC01]/50' : ''">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#1A1A1A]">
-                        <span class="counter" data-target="6">0</span>
+                        <span class="counter" data-target="11">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Tingkat Internasional</p>
                 </button>
@@ -194,7 +194,7 @@
                     type="button"
                     :class="currentFilter === 'semua' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
                     class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
-                    Semua (6)
+                    Semua (11)
                 </button>
                 <button
                     @click="currentFilter = 'nasional'"
@@ -208,7 +208,7 @@
                     type="button"
                     :class="currentFilter === 'internasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
                     class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
-                    Internasional (6)
+                    Internasional (11)
                 </button>
             </div>
 
@@ -316,6 +316,135 @@
             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FFBC01] text-[#1A1A1A]">
                 Internasional
             </span>
+            <span class="text-xs font-bold text-[#6B6B6B] bg-gray-100 px-2 py-0.5 rounded">2025</span>
+        </div>
+
+                    <div class="flex items-center gap-1.5 text-sm font-bold text-[#862B7A] mb-2">
+                <span>🏆</span>
+                <span>Winner Category &amp; Gold Medal (Equal Voices)</span>
+            </div>
+        
+        <h3 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors leading-snug">
+            7th Karangturi International Choir Competition
+        </h3>
+
+                                                <ul class="mt-3 space-y-1.5 text-sm text-[#6B6B6B] leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>Gold Medal — Equal Voices Category</span>
+                        </li>
+                                            <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>Winner Category — Equal Voices</span>
+                        </li>
+                                    </ul>
+                        </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-[#6B6B6B] flex items-center justify-between">
+            <span class="italic">Penyelenggara:</span>
+            <span class="font-medium text-[#1A1A1A]">Semarang, Indonesia</span>
+        </div>
+    </div>
+
+                    </div>
+                                    <div
+                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95"
+                        x-transition:enter-end="opacity-100 transform scale-100">
+                        <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
+    <div>
+        <!-- Media Photo if exists -->
+        
+        <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FFBC01] text-[#1A1A1A]">
+                Internasional
+            </span>
+            <span class="text-xs font-bold text-[#6B6B6B] bg-gray-100 px-2 py-0.5 rounded">2024</span>
+        </div>
+
+        
+        <h3 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors leading-snug">
+            Penabur International Choir Festival
+        </h3>
+
+                                                <p class="text-sm text-[#6B6B6B] mt-2 leading-relaxed">
+                    Penabur International Choir Festival 2024
+                </p>
+                        </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-[#6B6B6B] flex items-center justify-between">
+            <span class="italic">Penyelenggara:</span>
+            <span class="font-medium text-[#1A1A1A]">Jakarta, Indonesia</span>
+        </div>
+    </div>
+
+                    </div>
+                                    <div
+                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95"
+                        x-transition:enter-end="opacity-100 transform scale-100">
+                        <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
+    <div>
+        <!-- Media Photo if exists -->
+        
+        <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FFBC01] text-[#1A1A1A]">
+                Internasional
+            </span>
+            <span class="text-xs font-bold text-[#6B6B6B] bg-gray-100 px-2 py-0.5 rounded">2023</span>
+        </div>
+
+                    <div class="flex items-center gap-1.5 text-sm font-bold text-[#862B7A] mb-2">
+                <span>🏆</span>
+                <span>2nd Place in Grand Prix Final</span>
+            </div>
+        
+        <h3 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors leading-snug">
+            6th International Baltic Sea Choir Competition
+        </h3>
+
+                                                <ul class="mt-3 space-y-1.5 text-sm text-[#6B6B6B] leading-relaxed">
+                                            <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>2nd Place in Grand Prix Final</span>
+                        </li>
+                                            <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>Most Attractive Performance</span>
+                        </li>
+                                            <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>Audience Award</span>
+                        </li>
+                                            <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#862B7A] shrink-0 mt-2"></span>
+                            <span>Special Award for Popularizing Latvian Music to the World</span>
+                        </li>
+                                    </ul>
+                        </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-[#6B6B6B] flex items-center justify-between">
+            <span class="italic">Penyelenggara:</span>
+            <span class="font-medium text-[#1A1A1A]">Jūrmala, Latvia</span>
+        </div>
+    </div>
+
+                    </div>
+                                    <div
+                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95"
+                        x-transition:enter-end="opacity-100 transform scale-100">
+                        <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
+    <div>
+        <!-- Media Photo if exists -->
+        
+        <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FFBC01] text-[#1A1A1A]">
+                Internasional
+            </span>
             <span class="text-xs font-bold text-[#6B6B6B] bg-gray-100 px-2 py-0.5 rounded">2023</span>
         </div>
 
@@ -347,6 +476,72 @@
             <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-[#6B6B6B] flex items-center justify-between">
             <span class="italic">Penyelenggara:</span>
             <span class="font-medium text-[#1A1A1A]">Perugia, Italia</span>
+        </div>
+    </div>
+
+                    </div>
+                                    <div
+                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95"
+                        x-transition:enter-end="opacity-100 transform scale-100">
+                        <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
+    <div>
+        <!-- Media Photo if exists -->
+        
+        <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FFBC01] text-[#1A1A1A]">
+                Internasional
+            </span>
+            <span class="text-xs font-bold text-[#6B6B6B] bg-gray-100 px-2 py-0.5 rounded">2023</span>
+        </div>
+
+        
+        <h3 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors leading-snug">
+            6th Karangturi International Choir Competition
+        </h3>
+
+                                                <p class="text-sm text-[#6B6B6B] mt-2 leading-relaxed">
+                    6th Karangturi International Choir Competition 2023
+                </p>
+                        </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-[#6B6B6B] flex items-center justify-between">
+            <span class="italic">Penyelenggara:</span>
+            <span class="font-medium text-[#1A1A1A]">Semarang, Indonesia</span>
+        </div>
+    </div>
+
+                    </div>
+                                    <div
+                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-95"
+                        x-transition:enter-end="opacity-100 transform scale-100">
+                        <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
+    <div>
+        <!-- Media Photo if exists -->
+        
+        <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#FFBC01] text-[#1A1A1A]">
+                Internasional
+            </span>
+            <span class="text-xs font-bold text-[#6B6B6B] bg-gray-100 px-2 py-0.5 rounded">2022</span>
+        </div>
+
+        
+        <h3 class="font-['Playfair_Display'] text-lg font-bold text-[#1A1A1A] group-hover:text-[#862B7A] transition-colors leading-snug">
+            Bali International Choir Competition 2018 &amp; 2022
+        </h3>
+
+                                                <p class="text-sm text-[#6B6B6B] mt-2 leading-relaxed">
+                    Bali International Choir Competition 2018 &amp; 2022
+                </p>
+                        </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-[#6B6B6B] flex items-center justify-between">
+            <span class="italic">Penyelenggara:</span>
+            <span class="font-medium text-[#1A1A1A]">Bali, Indonesia</span>
         </div>
     </div>
 
@@ -506,140 +701,6 @@
                             </div>
         </div>
     </section>
-
-    
-    
-    
-    <section id="milestone" class="section-padding bg-[#F7F5F8] border-t border-gray-100">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-14 text-center animate-fade-up">
-            <span class="inline-block px-3 py-1 bg-[#862B7A]/10 text-[#862B7A] text-xs font-semibold rounded-full uppercase tracking-wider mb-3">
-            Linimasa Perjalanan
-        </span>
-        <h2 class="font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1A1A1A] tracking-tight">
-        Milestone Bersejarah
-    </h2>
-    <div class="w-16 h-1 bg-[#FFBC01] rounded-full mt-4 mx-auto"></div>
-            <p class="text-base sm:text-lg text-[#6B6B6B] mt-4 max-w-2xl leading-relaxed mx-auto">
-            Kilas balik tahun-tahun tonggak penting dalam pertumbuhan dan regenerasi Gratia Choir
-        </p>
-    </div>
-
-
-            <div class="relative mt-12">
-                <!-- Vertical Timeline Line -->
-                <div class="timeline-line"></div>
-
-                <!-- Items -->
-                <div class="space-y-4">
-                                            <div class="relative flex items-start gap-6 md:gap-0 my-8 animate-fade-up">
-    <!-- Dot marker -->
-    <div class="timeline-dot z-20 top-5" aria-hidden="true"></div>
-
-    <!-- Desktop Alternating Layout -->
-    <div class="w-full flex flex-col md:flex-row items-center">
-        <!-- Left Side -->
-        <div class="w-full md:w-1/2 pl-12 md:pl-0 md:pr-12 md:text-right">
-            <div class="card p-6 inline-block w-full max-w-lg text-left md:text-right">
-                <span class="inline-block px-3 py-1 bg-[#FFBC01] text-[#1A1A1A] font-bold text-xs rounded-full uppercase tracking-wider mb-2">
-                    Tahun 2018
-                </span>
-                <h3 class="font-['Playfair_Display'] text-xl font-bold text-[#1A1A1A] mb-2">
-                    Lorem ipsum
-                </h3>
-                                    <p class="text-sm text-[#6B6B6B] leading-relaxed">
-                        Dolor sit amet, consectetur adipiscing elit.
-                    </p>
-                                            </div>
-        </div>
-
-        <!-- Empty opposite side for spacing on desktop -->
-        <div class="hidden md:block md:w-1/2 md:order-2"></div>
-    </div>
-</div>
-
-                                            <div class="relative flex items-start gap-6 md:gap-0 my-8 animate-fade-up">
-    <!-- Dot marker -->
-    <div class="timeline-dot z-20 top-5" aria-hidden="true"></div>
-
-    <!-- Desktop Alternating Layout -->
-    <div class="w-full flex flex-col md:flex-row items-center">
-        <!-- Left Side -->
-        <div class="w-full md:w-1/2 pl-12 md:pl-0 md:order-2 md:pl-12 md:text-left">
-            <div class="card p-6 inline-block w-full max-w-lg text-left ">
-                <span class="inline-block px-3 py-1 bg-[#FFBC01] text-[#1A1A1A] font-bold text-xs rounded-full uppercase tracking-wider mb-2">
-                    Tahun 2020
-                </span>
-                <h3 class="font-['Playfair_Display'] text-xl font-bold text-[#1A1A1A] mb-2">
-                    Dolor sit
-                </h3>
-                                    <p class="text-sm text-[#6B6B6B] leading-relaxed">
-                        Sed do eiusmod tempor incididunt ut labore et dolore.
-                    </p>
-                                            </div>
-        </div>
-
-        <!-- Empty opposite side for spacing on desktop -->
-        <div class="hidden md:block md:w-1/2 md:order-1"></div>
-    </div>
-</div>
-
-                                            <div class="relative flex items-start gap-6 md:gap-0 my-8 animate-fade-up">
-    <!-- Dot marker -->
-    <div class="timeline-dot z-20 top-5" aria-hidden="true"></div>
-
-    <!-- Desktop Alternating Layout -->
-    <div class="w-full flex flex-col md:flex-row items-center">
-        <!-- Left Side -->
-        <div class="w-full md:w-1/2 pl-12 md:pl-0 md:pr-12 md:text-right">
-            <div class="card p-6 inline-block w-full max-w-lg text-left md:text-right">
-                <span class="inline-block px-3 py-1 bg-[#FFBC01] text-[#1A1A1A] font-bold text-xs rounded-full uppercase tracking-wider mb-2">
-                    Tahun 2023
-                </span>
-                <h3 class="font-['Playfair_Display'] text-xl font-bold text-[#1A1A1A] mb-2">
-                    Amet elit
-                </h3>
-                                    <p class="text-sm text-[#6B6B6B] leading-relaxed">
-                        Ut enim ad minim veniam, quis nostrud exercitation.
-                    </p>
-                                            </div>
-        </div>
-
-        <!-- Empty opposite side for spacing on desktop -->
-        <div class="hidden md:block md:w-1/2 md:order-2"></div>
-    </div>
-</div>
-
-                                            <div class="relative flex items-start gap-6 md:gap-0 my-8 animate-fade-up">
-    <!-- Dot marker -->
-    <div class="timeline-dot z-20 top-5" aria-hidden="true"></div>
-
-    <!-- Desktop Alternating Layout -->
-    <div class="w-full flex flex-col md:flex-row items-center">
-        <!-- Left Side -->
-        <div class="w-full md:w-1/2 pl-12 md:pl-0 md:order-2 md:pl-12 md:text-left">
-            <div class="card p-6 inline-block w-full max-w-lg text-left ">
-                <span class="inline-block px-3 py-1 bg-[#FFBC01] text-[#1A1A1A] font-bold text-xs rounded-full uppercase tracking-wider mb-2">
-                    Tahun 2026
-                </span>
-                <h3 class="font-['Playfair_Display'] text-xl font-bold text-[#1A1A1A] mb-2">
-                    Duis aute irure
-                </h3>
-                                    <p class="text-sm text-[#6B6B6B] leading-relaxed">
-                        Duis aute irure dolor in reprehenderit in voluptate.
-                    </p>
-                                            </div>
-        </div>
-
-        <!-- Empty opposite side for spacing on desktop -->
-        <div class="hidden md:block md:w-1/2 md:order-1"></div>
-    </div>
-</div>
-
-                                    </div>
-            </div>
-        </div>
-    </section>
     </main>
 
     <footer class="bg-[#F7F5F8] border-t border-gray-200/60 py-16">
@@ -669,7 +730,7 @@
                     <li><a href="../" class="hover:text-[#862B7A] transition-colors">Beranda</a></li>
                     <li><a href="../tentang/" class="hover:text-[#862B7A] transition-colors">Sejarah, Profil, Visi & Misi</a></li>
                     <li><a href="../struktur/" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a></li>
-                    <li><a href="../prestasi/" class="hover:text-[#862B7A] transition-colors">Prestasi & Milestone</a></li>
+                    <li><a href="../prestasi/" class="hover:text-[#862B7A] transition-colors">Prestasi & Penghargaan</a></li>
                     <li><a href="../dokumentasi/" class="hover:text-[#862B7A] transition-colors">Galeri Dokumentasi</a></li>
                     <li><a href="../#kontak" class="hover:text-[#862B7A] transition-colors">Contact Person</a></li>
                 </ul>

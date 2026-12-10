@@ -8,19 +8,19 @@
             <nav class="flex items-center gap-2 text-xs text-[#6B6B6B] mb-4" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="hover:text-[#862B7A] transition-colors">Beranda</a>
                 <span>/</span>
-                <span class="text-[#862B7A] font-semibold">Prestasi & Milestone</span>
+                <span class="text-[#862B7A] font-semibold">Prestasi</span>
             </nav>
 
             <div class="max-w-3xl">
                 <span class="inline-block px-3 py-1 bg-[#862B7A]/10 text-[#862B7A] text-xs font-semibold rounded-full uppercase tracking-wider mb-3">
-                    Rekam Jejak Kejuaraan & Linimasa
+                    Rekam Jejak Kejuaraan
                 </span>
                 <h1 class="font-['Playfair_Display'] text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1A1A1A] tracking-tight mb-3">
-                    Prestasi, Penghargaan & Milestone
+                    Prestasi & Penghargaan
                 </h1>
                 <div class="w-16 h-1 bg-[#FFBC01] rounded-full mb-4"></div>
                 <p class="text-base sm:text-lg text-[#6B6B6B] leading-relaxed">
-                    Koleksi gelar kejuaraan nasional maupun internasional yang dipersembahkan Gratia Choir untuk almamater, serta kilas balik tahun-tahun bersejarah dalam perjalanan kami.
+                    Koleksi gelar kejuaraan nasional maupun internasional yang dipersembahkan Gratia Choir untuk almamater.
                 </p>
             </div>
         </div>
@@ -95,31 +95,6 @@
                         <x-achievement-card :achievement="$ach" />
                     </div>
                 @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ======================================================== --}}
-    {{-- 2. MILESTONE (LINIMASA PERJALANAN)                        --}}
-    {{-- ======================================================== --}}
-    <section id="milestone" class="section-padding bg-[#F7F5F8] border-t border-gray-100">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <x-section-header
-                badge="Linimasa Perjalanan"
-                title="Milestone Bersejarah"
-                subtitle="Kilas balik tahun-tahun tonggak penting dalam pertumbuhan dan regenerasi Gratia Choir"
-            />
-
-            <div class="relative mt-12">
-                <!-- Vertical Timeline Line -->
-                <div class="timeline-line"></div>
-
-                <!-- Items -->
-                <div class="space-y-4">
-                    @foreach($milestones as $index => $ms)
-                        <x-timeline-item :milestone="$ms" :index="$index" />
-                    @endforeach
-                </div>
             </div>
         </div>
     </section>
