@@ -38,10 +38,6 @@ return new class extends Migration
             'trg_achievements_after_insert',
             'trg_achievements_after_update',
             'trg_achievements_after_delete',
-            'trg_milestones_before_insert_validate',
-            'trg_milestones_after_insert',
-            'trg_milestones_after_update',
-            'trg_milestones_after_delete',
             'trg_org_members_after_insert',
             'trg_org_members_after_update',
             'trg_org_members_after_delete',
@@ -78,18 +74,6 @@ return new class extends Migration
                 IF NEW.year < 1991 OR NEW.year > 2100 THEN
                     SIGNAL SQLSTATE '45000'
                     SET MESSAGE_TEXT = 'DB_TRIGGER_ERROR: Tahun prestasi tidak valid (harus 1991-2100).';
-                END IF;
-            END
-        ");
-
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_before_insert_validate
-            BEFORE INSERT ON milestones
-            FOR EACH ROW
-            BEGIN
-                IF NEW.year < 1991 OR NEW.year > 2100 THEN
-                    SIGNAL SQLSTATE '45000'
-                    SET MESSAGE_TEXT = 'DB_TRIGGER_ERROR: Tahun milestone tidak valid (harus 1991-2100).';
                 END IF;
             END
         ");
@@ -152,51 +136,7 @@ return new class extends Migration
             END
         ");
 
-        // 3. Audit Triggers on milestones
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_after_insert
-            AFTER INSERT ON milestones
-            FOR EACH ROW
-            BEGIN
-                INSERT INTO database_logs (table_name, action, level, record_id, old_data, new_data, message, logged_at)
-                VALUES (
-                    'milestones', 'INSERT', 'INFO', NEW.id, NULL,
-                    JSON_OBJECT('year', NEW.year, 'title', NEW.title, 'order', NEW.`order`),
-                    CONCAT('Milestone ditambahkan: ', NEW.title), NOW()
-                );
-            END
-        ");
-
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_after_update
-            AFTER UPDATE ON milestones
-            FOR EACH ROW
-            BEGIN
-                INSERT INTO database_logs (table_name, action, level, record_id, old_data, new_data, message, logged_at)
-                VALUES (
-                    'milestones', 'UPDATE', 'INFO', NEW.id,
-                    JSON_OBJECT('year', OLD.year, 'title', OLD.title, 'order', OLD.`order`),
-                    JSON_OBJECT('year', NEW.year, 'title', NEW.title, 'order', NEW.`order`),
-                    CONCAT('Milestone diperbarui: ', NEW.title), NOW()
-                );
-            END
-        ");
-
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_after_delete
-            AFTER DELETE ON milestones
-            FOR EACH ROW
-            BEGIN
-                INSERT INTO database_logs (table_name, action, level, record_id, old_data, new_data, message, logged_at)
-                VALUES (
-                    'milestones', 'DELETE', 'WARNING', OLD.id,
-                    JSON_OBJECT('year', OLD.year, 'title', OLD.title, 'order', OLD.`order`), NULL,
-                    CONCAT('Milestone dihapus: ', OLD.title), NOW()
-                );
-            END
-        ");
-
-        // 4. Audit Triggers on org_members
+        // 3. Audit Triggers on org_members
         DB::unprepared("
             CREATE TRIGGER trg_org_members_after_insert
             AFTER INSERT ON org_members
@@ -284,16 +224,6 @@ return new class extends Migration
             END;
         ");
 
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_before_insert_validate
-            BEFORE INSERT ON milestones
-            FOR EACH ROW
-            WHEN NEW.year < 1991 OR NEW.year > 2100
-            BEGIN
-                SELECT RAISE(ABORT, 'DB_TRIGGER_ERROR: Tahun milestone tidak valid (harus 1991-2100).');
-            END;
-        ");
-
         // 2. Audit Triggers on achievements
         DB::unprepared("
             CREATE TRIGGER trg_achievements_after_insert
@@ -352,51 +282,7 @@ return new class extends Migration
             END;
         ");
 
-        // 3. Audit Triggers on milestones
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_after_insert
-            AFTER INSERT ON milestones
-            FOR EACH ROW
-            BEGIN
-                INSERT INTO database_logs (table_name, action, level, record_id, old_data, new_data, message, logged_at)
-                VALUES (
-                    'milestones', 'INSERT', 'INFO', NEW.id, NULL,
-                    json_object('year', NEW.year, 'title', NEW.title, 'order', NEW.\"order\"),
-                    'Milestone ditambahkan: ' || NEW.title, CURRENT_TIMESTAMP
-                );
-            END;
-        ");
-
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_after_update
-            AFTER UPDATE ON milestones
-            FOR EACH ROW
-            BEGIN
-                INSERT INTO database_logs (table_name, action, level, record_id, old_data, new_data, message, logged_at)
-                VALUES (
-                    'milestones', 'UPDATE', 'INFO', NEW.id,
-                    json_object('year', OLD.year, 'title', OLD.title, 'order', OLD.\"order\"),
-                    json_object('year', NEW.year, 'title', NEW.title, 'order', NEW.\"order\"),
-                    'Milestone diperbarui: ' || NEW.title, CURRENT_TIMESTAMP
-                );
-            END;
-        ");
-
-        DB::unprepared("
-            CREATE TRIGGER trg_milestones_after_delete
-            AFTER DELETE ON milestones
-            FOR EACH ROW
-            BEGIN
-                INSERT INTO database_logs (table_name, action, level, record_id, old_data, new_data, message, logged_at)
-                VALUES (
-                    'milestones', 'DELETE', 'WARNING', OLD.id,
-                    json_object('year', OLD.year, 'title', OLD.title, 'order', OLD.\"order\"), NULL,
-                    'Milestone dihapus: ' || OLD.title, CURRENT_TIMESTAMP
-                );
-            END;
-        ");
-
-        // 4. Audit Triggers on org_members
+        // 3. Audit Triggers on org_members
         DB::unprepared("
             CREATE TRIGGER trg_org_members_after_insert
             AFTER INSERT ON org_members
