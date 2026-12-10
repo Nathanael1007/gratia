@@ -37,8 +37,7 @@
     }
     </script>
 
-    <link rel="preload" as="style" href="../build/assets/app-W_7-u5Jt.css" /><link rel="modulepreload" as="script" href="../build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="../build/assets/app-W_7-u5Jt.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-</head>
+    <link rel="preload" as="style" href="../build/assets/app-gI2gan2X.css" /><link rel="modulepreload" as="script" href="../build/assets/app-CEBMAMsY.js" /><link rel="stylesheet" href="../build/assets/app-gI2gan2X.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-CEBMAMsY.js" data-navigate-track="reload"></script></head>
 <body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#862B7A] selection:text-white">
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#862B7A] to-[#FFBC01] z-[60] transition-[width] duration-75 pointer-events-none"></div>
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 transition-all duration-300">
@@ -83,7 +82,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -98,7 +97,7 @@
                 <img src="../images/logo/gratia.jpg" alt="Logo Gratia Choir" class="h-10 w-auto rounded-lg">
                 <span class="font-['Playfair_Display'] text-xl font-bold text-[#862B7A]">Gratia Choir</span>
             </div>
-            <button onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -106,12 +105,12 @@
         </div>
 
         <nav class="flex flex-col items-center justify-center gap-6 my-auto text-xl font-semibold text-[#1A1A1A]">
-            <a href="../" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Beranda</a>
-            <a href="../tentang/" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Tentang Kami</a>
-            <a href="../struktur/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
-            <a href="../prestasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Prestasi</a>
-            <a href="../dokumentasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
-            <a href="../#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
+            <a href="../" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Beranda</a>
+            <a href="../tentang/" data-mobile-menu-toggle class="text-[#862B7A] transition-colors">Tentang Kami</a>
+            <a href="../struktur/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
+            <a href="../prestasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Prestasi</a>
+            <a href="../dokumentasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
+            <a href="../#kontak" data-mobile-menu-toggle class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
 
         <div class="text-center text-xs text-[#6B6B6B] border-t border-gray-100 pt-4">

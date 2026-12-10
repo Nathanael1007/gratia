@@ -276,3 +276,286 @@ window.selectServiceTag = function (buttonEl, serviceName) {
         hint.classList.remove('opacity-0');
     }
 };
+
+// Mobile Menu Toggle Listeners (CSP-safe, no inline onclick)
+document.querySelectorAll('[data-mobile-menu-toggle]').forEach((el) => {
+    el.addEventListener('click', () => window.toggleMobileMenu());
+});
+
+// Service Tag Selector Listeners (CSP-safe, no inline onclick)
+document.querySelectorAll('[data-service-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const serviceName = btn.dataset.serviceBtn || btn.textContent.trim();
+        window.selectServiceTag(btn, serviceName);
+    });
+});
+
+// Prestasi Category Filter (replaces Alpine runtime for strict CSP)
+const prestasiSection = document.querySelector('[data-prestasi-filter]');
+if (prestasiSection) {
+    const cards = Array.from(prestasiSection.querySelectorAll('[data-achievement-level]'));
+    const counterBtns = Array.from(prestasiSection.querySelectorAll('[data-achievement-filter-btn]'));
+    const pillBtns = Array.from(prestasiSection.querySelectorAll('[data-achievement-pill]'));
+
+    const applyFilter = (level) => {
+        cards.forEach((card) => {
+            const matches = level === 'semua' || card.dataset.achievementLevel === level;
+            card.classList.toggle('hidden', !matches);
+        });
+
+        counterBtns.forEach((btn) => {
+            const target = btn.dataset.achievementFilterBtn;
+            btn.classList.remove('ring-2', 'ring-[#862B7A]/30', 'ring-indigo-500/30', 'ring-[#FFBC01]/50');
+            if (target === level) {
+                if (level === 'nasional') btn.classList.add('ring-2', 'ring-indigo-500/30');
+                else if (level === 'internasional') btn.classList.add('ring-2', 'ring-[#FFBC01]/50');
+                else btn.classList.add('ring-2', 'ring-[#862B7A]/30');
+            }
+        });
+
+        pillBtns.forEach((btn) => {
+            const active = btn.dataset.achievementPill === level;
+            btn.classList.toggle('bg-[#862B7A]', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('shadow-sm', active);
+            btn.classList.toggle('bg-white', !active);
+            btn.classList.toggle('text-[#6B6B6B]', !active);
+            btn.classList.toggle('border', !active);
+            btn.classList.toggle('border-gray-200', !active);
+        });
+    };
+
+    counterBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.achievementFilterBtn)));
+    pillBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.achievementPill)));
+}
+
+// Dokumentasi Year Filter & Sort (replaces Alpine runtime for strict CSP)
+const videoGallery = document.querySelector('[data-video-gallery]');
+if (videoGallery) {
+    const items = Array.from(videoGallery.querySelectorAll('[data-video-item]'));
+    const yearBtns = Array.from(videoGallery.querySelectorAll('[data-year-filter-btn]'));
+    const sortBtn = videoGallery.querySelector('[data-video-sort-btn]');
+    const sortIcon = videoGallery.querySelector('[data-sort-icon]');
+    const sortLabel = videoGallery.querySelector('[data-sort-label]');
+
+    let selectedYear = 'all';
+    let sortAsc = false;
+
+    const renderGallery = () => {
+        const total = items.length;
+        items.forEach((item) => {
+            const matches = selectedYear === 'all' || item.dataset.year === selectedYear;
+            item.classList.toggle('hidden', !matches);
+            const idx = parseInt(item.dataset.index || '0', 10);
+            item.style.order = String(sortAsc ? total - idx : idx);
+        });
+
+        yearBtns.forEach((btn) => {
+            const btnYear = btn.dataset.yearFilterBtn;
+            const active = btnYear === selectedYear;
+            btn.classList.remove('bg-[#1A1A1A]', 'bg-[#862B7A]', 'text-white', 'shadow-sm', 'bg-[#F7F5F8]', 'text-[#6B6B6B]', 'border', 'border-gray-200');
+            if (active) {
+                btn.classList.add(btnYear === 'all' ? 'bg-[#1A1A1A]' : 'bg-[#862B7A]', 'text-white', 'shadow-sm');
+            } else {
+                btn.classList.add('bg-[#F7F5F8]', 'text-[#6B6B6B]', 'border', 'border-gray-200');
+            }
+        });
+
+        if (sortIcon) sortIcon.classList.toggle('rotate-180', sortAsc);
+        if (sortLabel) sortLabel.textContent = sortAsc ? 'Tahun: Terlama → Terbaru' : 'Tahun: Terbaru → Terlama';
+    };
+
+    yearBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            selectedYear = btn.dataset.yearFilterBtn || 'all';
+            renderGallery();
+        });
+    });
+
+    if (sortBtn) {
+        sortBtn.addEventListener('click', () => {
+            sortAsc = !sortAsc;
+            renderGallery();
+        });
+    }
+
+    renderGallery();
+}
+
+// Click-to-play Video Embed (replaces Alpine runtime for strict CSP)
+document.querySelectorAll('[data-video-card]').forEach((card) => {
+    const ytId = card.dataset.youtubeId;
+    const title = card.dataset.videoTitle || 'YouTube video player';
+    const poster = card.querySelector('[data-video-poster]');
+    const player = card.querySelector('[data-video-player]');
+    const label = card.querySelector('[data-video-toggle-label]');
+    let isPlaying = false;
+
+    const updateState = () => {
+        if (!poster || !player) return;
+        if (isPlaying && ytId) {
+            poster.classList.add('hidden');
+            player.classList.remove('hidden');
+            if (!player.querySelector('iframe')) {
+                const iframe = document.createElement('iframe');
+                iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`;
+                iframe.title = title;
+                iframe.className = 'w-full h-full border-0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                player.appendChild(iframe);
+            }
+            if (label) label.textContent = 'Tutup Pemutar';
+        } else {
+            player.innerHTML = '';
+            player.classList.add('hidden');
+            poster.classList.remove('hidden');
+            if (label) label.textContent = 'Putar Video';
+        }
+    };
+
+    card.querySelectorAll('[data-video-toggle]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            updateState();
+        });
+    });
+});
+
+// Org Chart SVG Orthogonal Connectors & Triangle Arrowheads
+const orgCanvas = document.getElementById('org-chart-canvas');
+const orgSvg = document.getElementById('org-chart-svg');
+if (orgCanvas && orgSvg) {
+    const solidStroke = '#D8B4FE';
+    const dashedStroke = '#862B7A';
+
+    const rectRel = (el) => {
+        const c = orgCanvas.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return {
+            left: r.left - c.left,
+            right: r.right - c.left,
+            top: r.top - c.top,
+            bottom: r.bottom - c.top,
+            cx: (r.left + r.right) / 2 - c.left,
+            cy: (r.top + r.bottom) / 2 - c.top,
+        };
+    };
+
+    const addPath = (d, { stroke = solidStroke, width = 2, dashed = false } = {}) => {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', stroke);
+        path.setAttribute('stroke-width', String(width));
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        if (dashed) path.setAttribute('stroke-dasharray', '6 5');
+        orgSvg.appendChild(path);
+    };
+
+    const addArrowHead = (tipX, tipY, direction, { fill = dashedStroke, size = 9 } = {}) => {
+        const halfW = size * 0.55;
+        const points = direction === 'down'
+            ? `${tipX},${tipY} ${tipX - halfW},${tipY - size} ${tipX + halfW},${tipY - size}`
+            : `${tipX},${tipY} ${tipX - halfW},${tipY + size} ${tipX + halfW},${tipY + size}`;
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', points);
+        poly.setAttribute('fill', fill);
+        orgSvg.appendChild(poly);
+    };
+
+    const drawConnectors = () => {
+        orgSvg.querySelectorAll('path, polygon').forEach((el) => el.remove());
+        if (orgCanvas.offsetParent === null) return;
+
+        const get = (id) => {
+            const el = document.getElementById(id);
+            return el ? rectRel(el) : null;
+        };
+
+        const dosen = get('org-dosen');
+        const artistic = get('org-artistic');
+        const ketua = get('org-ketua-umum');
+        const dewan = get('org-dewan');
+        const k1 = get('org-ketua-1');
+        const k2 = get('org-ketua-2');
+        const k3 = get('org-ketua-3');
+        const bendahara = get('org-bendahara');
+        const sek1 = get('org-sekretaris-1');
+        const sek2 = get('org-sekretaris-2');
+        const kepelatihan = get('org-kepelatihan');
+        const pengarsipan = get('org-pengarsipan');
+        const humas = get('org-humas');
+        const hr = get('org-hr');
+        const sarpras = get('org-sarpras');
+        const danus = get('org-danus');
+
+        if (!dosen || !ketua || !k1 || !k2 || !k3) return;
+
+        addPath(`M ${dosen.cx} ${dosen.bottom} L ${ketua.cx} ${ketua.top}`);
+        if (artistic) addPath(`M ${artistic.right} ${ketua.cy} L ${ketua.left} ${ketua.cy}`, { stroke: dashedStroke, dashed: true });
+        if (dewan) addPath(`M ${ketua.right} ${ketua.cy} L ${dewan.left} ${ketua.cy}`, { stroke: dashedStroke, dashed: true });
+
+        const mainBusY = Math.round((ketua.bottom + k2.top) / 2);
+        addPath(`M ${ketua.cx} ${ketua.bottom} L ${ketua.cx} ${mainBusY}`);
+        addPath(`M ${k1.cx} ${mainBusY} L ${k3.cx} ${mainBusY}`);
+        addPath(`M ${k1.cx} ${mainBusY} L ${k1.cx} ${k1.top}`);
+        addPath(`M ${k2.cx} ${mainBusY} L ${k2.cx} ${k2.top}`);
+        addPath(`M ${k3.cx} ${mainBusY} L ${k3.cx} ${k3.top}`);
+
+        if (bendahara && sek1) {
+            const adminDropX = Math.round((k1.right + k2.left) / 2);
+            const adminBusY = Math.round((Math.max(k1.bottom, k2.bottom) + bendahara.top) / 2);
+            addPath(`M ${adminDropX} ${mainBusY} L ${adminDropX} ${adminBusY}`);
+            addPath(`M ${bendahara.cx} ${adminBusY} L ${sek1.cx} ${adminBusY}`);
+            addPath(`M ${bendahara.cx} ${adminBusY} L ${bendahara.cx} ${bendahara.top}`);
+            addPath(`M ${sek1.cx} ${adminBusY} L ${sek1.cx} ${sek1.top}`);
+        }
+        if (sek1 && sek2) addPath(`M ${sek1.cx} ${sek1.bottom} L ${sek2.cx} ${sek2.top}`);
+
+        if (kepelatihan && pengarsipan) {
+            const busDiv1Y = Math.round(((sek2 ? sek2.bottom : k1.bottom) + kepelatihan.top) / 2);
+            addPath(`M ${k1.cx} ${k1.bottom} L ${k1.cx} ${busDiv1Y}`);
+            addPath(`M ${kepelatihan.cx} ${busDiv1Y} L ${pengarsipan.cx} ${busDiv1Y}`);
+            addPath(`M ${kepelatihan.cx} ${busDiv1Y} L ${kepelatihan.cx} ${kepelatihan.top}`);
+            addPath(`M ${pengarsipan.cx} ${busDiv1Y} L ${pengarsipan.cx} ${pengarsipan.top}`);
+        }
+
+        if (humas && hr) {
+            const busDiv2Y = Math.round(((sek2 ? sek2.bottom : k2.bottom) + humas.top) / 2);
+            addPath(`M ${k2.cx} ${k2.bottom} L ${k2.cx} ${busDiv2Y}`);
+            addPath(`M ${humas.cx} ${busDiv2Y} L ${hr.cx} ${busDiv2Y}`);
+            addPath(`M ${humas.cx} ${busDiv2Y} L ${humas.cx} ${humas.top}`);
+            addPath(`M ${hr.cx} ${busDiv2Y} L ${hr.cx} ${hr.top}`);
+        }
+
+        if (sarpras && danus) {
+            const busDiv3Y = Math.round(((sek2 ? sek2.bottom : k3.bottom) + sarpras.top) / 2);
+            addPath(`M ${k3.cx} ${k3.bottom} L ${k3.cx} ${busDiv3Y}`);
+            addPath(`M ${sarpras.cx} ${busDiv3Y} L ${danus.cx} ${busDiv3Y}`);
+            addPath(`M ${sarpras.cx} ${busDiv3Y} L ${sarpras.cx} ${sarpras.top}`);
+            addPath(`M ${danus.cx} ${busDiv3Y} L ${danus.cx} ${danus.top}`);
+        }
+
+        if (artistic && kepelatihan) {
+            const laneDownX = Math.round(kepelatihan.left + 16);
+            const laneUpX = Math.round(kepelatihan.left + 34);
+            const topY = artistic.bottom + 2;
+            const bottomY = kepelatihan.top - 2;
+
+            addPath(`M ${laneDownX} ${topY} L ${laneDownX} ${bottomY - 7}`, { stroke: dashedStroke, width: 2.2, dashed: true });
+            addArrowHead(laneDownX, bottomY, 'down', { fill: dashedStroke, size: 9 });
+
+            addPath(`M ${laneUpX} ${bottomY} L ${laneUpX} ${topY + 7}`, { stroke: dashedStroke, width: 2.2, dashed: true });
+            addArrowHead(laneUpX, topY, 'up', { fill: dashedStroke, size: 9 });
+        }
+    };
+
+    requestAnimationFrame(drawConnectors);
+    window.addEventListener('resize', drawConnectors);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawConnectors);
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(drawConnectors).observe(orgCanvas);
+    }
+}

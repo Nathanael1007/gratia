@@ -37,8 +37,7 @@
     }
     </script>
 
-    <link rel="preload" as="style" href="../build/assets/app-W_7-u5Jt.css" /><link rel="modulepreload" as="script" href="../build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="../build/assets/app-W_7-u5Jt.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-</head>
+    <link rel="preload" as="style" href="../build/assets/app-gI2gan2X.css" /><link rel="modulepreload" as="script" href="../build/assets/app-CEBMAMsY.js" /><link rel="stylesheet" href="../build/assets/app-gI2gan2X.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-CEBMAMsY.js" data-navigate-track="reload"></script></head>
 <body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#862B7A] selection:text-white">
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#862B7A] to-[#FFBC01] z-[60] transition-[width] duration-75 pointer-events-none"></div>
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 transition-all duration-300">
@@ -83,7 +82,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -98,7 +97,7 @@
                 <img src="../images/logo/gratia.jpg" alt="Logo Gratia Choir" class="h-10 w-auto rounded-lg">
                 <span class="font-['Playfair_Display'] text-xl font-bold text-[#862B7A]">Gratia Choir</span>
             </div>
-            <button onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -106,12 +105,12 @@
         </div>
 
         <nav class="flex flex-col items-center justify-center gap-6 my-auto text-xl font-semibold text-[#1A1A1A]">
-            <a href="../" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Beranda</a>
-            <a href="../tentang/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
-            <a href="../struktur/" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Struktur Organisasi</a>
-            <a href="../prestasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Prestasi</a>
-            <a href="../dokumentasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
-            <a href="../#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
+            <a href="../" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Beranda</a>
+            <a href="../tentang/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
+            <a href="../struktur/" data-mobile-menu-toggle class="text-[#862B7A] transition-colors">Struktur Organisasi</a>
+            <a href="../prestasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Prestasi</a>
+            <a href="../dokumentasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
+            <a href="../#kontak" data-mobile-menu-toggle class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
 
         <div class="text-center text-xs text-[#6B6B6B] border-t border-gray-100 pt-4">
@@ -617,177 +616,5 @@
     </div>
 </footer>
 
-    <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const canvas = document.getElementById('org-chart-canvas');
-    const svg = document.getElementById('org-chart-svg');
-    if (!canvas || !svg) return;
-
-    const solidStroke = '#D8B4FE';
-    const dashedStroke = '#862B7A';
-
-    function rectRel(el) {
-        const c = canvas.getBoundingClientRect();
-        const r = el.getBoundingClientRect();
-        return {
-            left: r.left - c.left,
-            right: r.right - c.left,
-            top: r.top - c.top,
-            bottom: r.bottom - c.top,
-            cx: (r.left + r.right) / 2 - c.left,
-            cy: (r.top + r.bottom) / 2 - c.top,
-            width: r.width,
-            height: r.height,
-        };
-    }
-
-    function addPath(d, { stroke = solidStroke, width = 2, dashed = false } = {}) {
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', stroke);
-        path.setAttribute('stroke-width', String(width));
-        path.setAttribute('stroke-linecap', 'round');
-        path.setAttribute('stroke-linejoin', 'round');
-        if (dashed) path.setAttribute('stroke-dasharray', '6 5');
-        svg.appendChild(path);
-    }
-
-    function addArrowHead(tipX, tipY, direction, { fill = dashedStroke, size = 9 } = {}) {
-        const halfW = size * 0.55;
-        let points = '';
-        if (direction === 'down') {
-            points = `${tipX},${tipY} ${tipX - halfW},${tipY - size} ${tipX + halfW},${tipY - size}`;
-        } else if (direction === 'up') {
-            points = `${tipX},${tipY} ${tipX - halfW},${tipY + size} ${tipX + halfW},${tipY + size}`;
-        }
-        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-        poly.setAttribute('points', points);
-        poly.setAttribute('fill', fill);
-        svg.appendChild(poly);
-    }
-
-    function drawConnectors() {
-        svg.querySelectorAll('path, polygon').forEach((el) => el.remove());
-        if (canvas.offsetParent === null) return;
-
-        const get = (id) => {
-            const el = document.getElementById(id);
-            return el ? rectRel(el) : null;
-        };
-
-        const dosen = get('org-dosen');
-        const artistic = get('org-artistic');
-        const ketua = get('org-ketua-umum');
-        const dewan = get('org-dewan');
-        const k1 = get('org-ketua-1');
-        const k2 = get('org-ketua-2');
-        const k3 = get('org-ketua-3');
-        const bendahara = get('org-bendahara');
-        const sek1 = get('org-sekretaris-1');
-        const sek2 = get('org-sekretaris-2');
-        const kepelatihan = get('org-kepelatihan');
-        const pengarsipan = get('org-pengarsipan');
-        const humas = get('org-humas');
-        const hr = get('org-hr');
-        const sarpras = get('org-sarpras');
-        const danus = get('org-danus');
-
-        if (!dosen || !ketua || !k1 || !k2 || !k3) return;
-
-        // 1. Dosen Pendamping -> Ketua Umum
-        addPath(`M ${dosen.cx} ${dosen.bottom} L ${ketua.cx} ${ketua.top}`);
-
-        // 2. Artistic Director --- Ketua Umum --- Dewan Pembimbing (garis putus-putus sejajar)
-        if (artistic) {
-            addPath(`M ${artistic.right} ${ketua.cy} L ${ketua.left} ${ketua.cy}`, { stroke: dashedStroke, dashed: true });
-        }
-        if (dewan) {
-            addPath(`M ${ketua.right} ${ketua.cy} L ${dewan.left} ${ketua.cy}`, { stroke: dashedStroke, dashed: true });
-        }
-
-        // 3. Ketua Umum -> Main Bus -> Ketua 1, Ketua 2, Ketua 3 + Bendahara & Sekretaris 1/2
-        const mainBusY = Math.round((ketua.bottom + k2.top) / 2);
-        addPath(`M ${ketua.cx} ${ketua.bottom} L ${ketua.cx} ${mainBusY}`);
-        addPath(`M ${k1.cx} ${mainBusY} L ${k3.cx} ${mainBusY}`);
-        addPath(`M ${k1.cx} ${mainBusY} L ${k1.cx} ${k1.top}`);
-        addPath(`M ${k2.cx} ${mainBusY} L ${k2.cx} ${k2.top}`);
-        addPath(`M ${k3.cx} ${mainBusY} L ${k3.cx} ${k3.top}`);
-
-        if (bendahara && sek1) {
-            const adminDropX = Math.round((k1.right + k2.left) / 2);
-            const adminBusY = Math.round((Math.max(k1.bottom, k2.bottom) + bendahara.top) / 2);
-            addPath(`M ${adminDropX} ${mainBusY} L ${adminDropX} ${adminBusY}`);
-            addPath(`M ${bendahara.cx} ${adminBusY} L ${sek1.cx} ${adminBusY}`);
-            addPath(`M ${bendahara.cx} ${adminBusY} L ${bendahara.cx} ${bendahara.top}`);
-            addPath(`M ${sek1.cx} ${adminBusY} L ${sek1.cx} ${sek1.top}`);
-        }
-        if (sek1 && sek2) {
-            addPath(`M ${sek1.cx} ${sek1.bottom} L ${sek2.cx} ${sek2.top}`);
-        }
-
-        // 4. Ketua 1 -> Divisi Kepelatihan & Divisi Pengarsipan
-        if (kepelatihan && pengarsipan) {
-            const busDiv1Y = Math.round(((sek2 ? sek2.bottom : k1.bottom) + kepelatihan.top) / 2);
-            addPath(`M ${k1.cx} ${k1.bottom} L ${k1.cx} ${busDiv1Y}`);
-            addPath(`M ${kepelatihan.cx} ${busDiv1Y} L ${pengarsipan.cx} ${busDiv1Y}`);
-            addPath(`M ${kepelatihan.cx} ${busDiv1Y} L ${kepelatihan.cx} ${kepelatihan.top}`);
-            addPath(`M ${pengarsipan.cx} ${busDiv1Y} L ${pengarsipan.cx} ${pengarsipan.top}`);
-        }
-
-        // 5. Ketua 2 -> Divisi Humas & PDD + Divisi Human Resource
-        if (humas && hr) {
-            const busDiv2Y = Math.round(((sek2 ? sek2.bottom : k2.bottom) + humas.top) / 2);
-            addPath(`M ${k2.cx} ${k2.bottom} L ${k2.cx} ${busDiv2Y}`);
-            addPath(`M ${humas.cx} ${busDiv2Y} L ${hr.cx} ${busDiv2Y}`);
-            addPath(`M ${humas.cx} ${busDiv2Y} L ${humas.cx} ${humas.top}`);
-            addPath(`M ${hr.cx} ${busDiv2Y} L ${hr.cx} ${hr.top}`);
-        }
-
-        // 6. Ketua 3 -> Divisi Sarana Prasarana & Divisi Dana Usaha
-        if (sarpras && danus) {
-            const busDiv3Y = Math.round(((sek2 ? sek2.bottom : k3.bottom) + sarpras.top) / 2);
-            addPath(`M ${k3.cx} ${k3.bottom} L ${k3.cx} ${busDiv3Y}`);
-            addPath(`M ${sarpras.cx} ${busDiv3Y} L ${danus.cx} ${busDiv3Y}`);
-            addPath(`M ${sarpras.cx} ${busDiv3Y} L ${sarpras.cx} ${sarpras.top}`);
-            addPath(`M ${danus.cx} ${busDiv3Y} L ${danus.cx} ${danus.top}`);
-        }
-
-        // 7. Garis panah putus-putus naik & turun dengan segitiga jelas antara Artistic Director dan Divisi Kepelatihan
-        if (artistic && kepelatihan) {
-            const laneDownX = Math.round(kepelatihan.left + 16);
-            const laneUpX = Math.round(kepelatihan.left + 34);
-            const topY = artistic.bottom + 2;
-            const bottomY = kepelatihan.top - 2;
-
-            // Panah turun (ke Divisi Kepelatihan)
-            addPath(`M ${laneDownX} ${topY} L ${laneDownX} ${bottomY - 7}`, {
-                stroke: dashedStroke,
-                width: 2.2,
-                dashed: true,
-            });
-            addArrowHead(laneDownX, bottomY, 'down', { fill: dashedStroke, size: 9 });
-
-            // Panah naik (ke Artistic Director)
-            addPath(`M ${laneUpX} ${bottomY} L ${laneUpX} ${topY + 7}`, {
-                stroke: dashedStroke,
-                width: 2.2,
-                dashed: true,
-            });
-            addArrowHead(laneUpX, topY, 'up', { fill: dashedStroke, size: 9 });
-        }
-    }
-
-    requestAnimationFrame(drawConnectors);
-    window.addEventListener('resize', drawConnectors);
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(drawConnectors);
-    }
-    if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(() => drawConnectors());
-        ro.observe(canvas);
-    }
-});
-</script>
-</body>
+    </body>
 </html>

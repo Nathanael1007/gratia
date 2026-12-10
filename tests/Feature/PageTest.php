@@ -130,3 +130,18 @@ test('halaman admin panel login dapat diakses', function () {
 
     $response->assertStatus(200);
 });
+
+test('halaman publik mengirim header keamanan http dan bebas script eksternal tanpa sri', function () {
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertHeader('X-Content-Type-Options', 'nosniff');
+    $response->assertHeader('X-Frame-Options', 'DENY');
+    $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    $response->assertHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    $csp = $response->headers->get('Content-Security-Policy');
+    expect($csp)->toContain("script-src 'self'")
+        ->toContain("frame-ancestors 'none'");
+    $response->assertDontSee('cdn.jsdelivr.net/npm/alpinejs');
+    $response->assertDontSee('instagram.com/embed.js');
+});

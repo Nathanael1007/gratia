@@ -37,8 +37,7 @@
     }
     </script>
 
-    <link rel="preload" as="style" href="../build/assets/app-W_7-u5Jt.css" /><link rel="modulepreload" as="script" href="../build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="../build/assets/app-W_7-u5Jt.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-</head>
+    <link rel="preload" as="style" href="../build/assets/app-gI2gan2X.css" /><link rel="modulepreload" as="script" href="../build/assets/app-CEBMAMsY.js" /><link rel="stylesheet" href="../build/assets/app-gI2gan2X.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-CEBMAMsY.js" data-navigate-track="reload"></script></head>
 <body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#862B7A] selection:text-white">
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#862B7A] to-[#FFBC01] z-[60] transition-[width] duration-75 pointer-events-none"></div>
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 transition-all duration-300">
@@ -83,7 +82,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -98,7 +97,7 @@
                 <img src="../images/logo/gratia.jpg" alt="Logo Gratia Choir" class="h-10 w-auto rounded-lg">
                 <span class="font-['Playfair_Display'] text-xl font-bold text-[#862B7A]">Gratia Choir</span>
             </div>
-            <button onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -106,12 +105,12 @@
         </div>
 
         <nav class="flex flex-col items-center justify-center gap-6 my-auto text-xl font-semibold text-[#1A1A1A]">
-            <a href="../" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Beranda</a>
-            <a href="../tentang/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
-            <a href="../struktur/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
-            <a href="../prestasi/" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Prestasi</a>
-            <a href="../dokumentasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
-            <a href="../#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
+            <a href="../" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Beranda</a>
+            <a href="../tentang/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
+            <a href="../struktur/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
+            <a href="../prestasi/" data-mobile-menu-toggle class="text-[#862B7A] transition-colors">Prestasi</a>
+            <a href="../dokumentasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
+            <a href="../#kontak" data-mobile-menu-toggle class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
 
         <div class="text-center text-xs text-[#6B6B6B] border-t border-gray-100 pt-4">
@@ -149,7 +148,7 @@
     
     
     
-    <section id="prestasi" class="section-padding bg-white" x-data="{ currentFilter: 'semua' }">
+    <section id="prestasi" class="section-padding bg-white" data-prestasi-filter>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-14 text-center animate-fade-up">
             <span class="inline-block px-3 py-1 bg-[#862B7A]/10 text-[#862B7A] text-xs font-semibold rounded-full uppercase tracking-wider mb-3">
@@ -167,19 +166,19 @@
 
             <!-- Interactive Counter Cards (Click to Filter) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12 animate-fade-up">
-                <button type="button" @click="currentFilter = 'semua'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A]" :class="currentFilter === 'semua' ? 'ring-2 ring-[#862B7A]/30' : ''">
+                <button type="button" data-achievement-filter-btn="semua" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A] ring-2 ring-[#862B7A]/30">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#862B7A]">
                         <span class="counter" data-target="11">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Total Prestasi</p>
                 </button>
-                <button type="button" @click="currentFilter = 'nasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-indigo-600" :class="currentFilter === 'nasional' ? 'ring-2 ring-indigo-500/30' : ''">
+                <button type="button" data-achievement-filter-btn="nasional" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-indigo-600">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-indigo-700">
                         <span class="counter" data-target="0">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Tingkat Nasional</p>
                 </button>
-                <button type="button" @click="currentFilter = 'internasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]" :class="currentFilter === 'internasional' ? 'ring-2 ring-[#FFBC01]/50' : ''">
+                <button type="button" data-achievement-filter-btn="internasional" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#1A1A1A]">
                         <span class="counter" data-target="11">0</span>
                     </div>
@@ -190,35 +189,28 @@
             <!-- Filter Buttons (No Reload) -->
             <div class="flex flex-wrap items-center justify-center gap-2 mb-10 animate-fade-up">
                 <button
-                    @click="currentFilter = 'semua'"
                     type="button"
-                    :class="currentFilter === 'semua' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                    data-achievement-pill="semua"
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#862B7A] text-white shadow-sm">
                     Semua (11)
                 </button>
                 <button
-                    @click="currentFilter = 'nasional'"
                     type="button"
-                    :class="currentFilter === 'nasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                    data-achievement-pill="nasional"
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                     Nasional (0)
                 </button>
                 <button
-                    @click="currentFilter = 'internasional'"
                     type="button"
-                    :class="currentFilter === 'internasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                    data-achievement-pill="internasional"
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                     Internasional (11)
                 </button>
             </div>
 
             <!-- Achievement Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -251,11 +243,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -303,11 +291,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -347,11 +331,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -380,11 +360,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -432,11 +408,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -480,11 +452,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -513,11 +481,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -546,11 +510,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -602,11 +562,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->
@@ -650,11 +606,7 @@
     </div>
 
                     </div>
-                                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === 'internasional'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                                    <div data-achievement-level="internasional">
                         <div class="card interactive-card p-6 flex flex-col justify-between h-full group hover:border-[#862B7A]/40">
     <div>
         <!-- Media Photo if exists -->

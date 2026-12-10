@@ -214,23 +214,14 @@
                         data-lenis-prevent
                         data-expanded="false"
                         class="max-h-[560px] sm:max-h-[620px] overflow-y-auto overscroll-contain minimal-scrollbar bg-white transition-[max-height] duration-300 ease-out">
-                        <blockquote
-                            class="instagram-media"
-                            data-instgrm-permalink="https://www.instagram.com/gratiachoir/?utm_source=ig_embed&amp;utm_campaign=loading"
-                            data-instgrm-version="14"
-                            style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0; max-width:100%; min-width:100%; padding:0; width:100%;">
-                            <div class="p-10 text-center">
-                                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FCAF45] via-[#E1306C] to-[#833AB4] p-0.5 mx-auto mb-3">
-                                    <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Gratia Choir" class="w-full h-full object-contain rounded-full bg-white p-1">
-                                </div>
-                                <p class="text-sm font-semibold text-[#1A1A1A] mb-1">@gratiachoir</p>
-                                <p class="text-xs text-[#6B6B6B] mb-4">Memuat pratinjau langsung dari Instagram...</p>
-                                <a href="{{ $settings['instagram'] ?? 'https://www.instagram.com/gratiachoir' }}" target="_blank" rel="noopener noreferrer"
-                                   class="btn-primary text-xs !px-5 !py-2.5">
-                                    <span>Buka @gratiachoir di Instagram</span>
-                                </a>
-                            </div>
-                        </blockquote>
+                        <iframe
+                            src="https://www.instagram.com/gratiachoir/embed/"
+                            title="Instagram Feed @gratiachoir"
+                            class="w-full h-[560px] sm:h-[620px] border-0 bg-white"
+                            loading="lazy"
+                            allowtransparency="true"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
                     </div>
 
                     <!-- Minimalist Footer Info Bar -->
@@ -297,8 +288,7 @@
                         @foreach(['Konser & Pertunjukan', 'Liturgi / Misa', 'Wedding', 'Wisuda & Acara Kampus', 'Sponsorship'] as $service)
                             <button
                                 type="button"
-                                data-service-btn
-                                onclick="selectServiceTag(this, '{{ $service }}')"
+                                data-service-btn="{{ $service }}"
                                 class="interactive-pill px-3 py-1.5 rounded-full text-xs border bg-white/5 text-gray-300 border-white/15 hover:border-[#FFBC01]/60 hover:text-white">
                                 {{ $service }}
                             </button>
@@ -432,9 +422,7 @@
                     </div>
                     <iframe
                         src="{{ $settings['maps_embed'] }}"
-                        width="100%"
-                        height="380"
-                        style="border:0;"
+                        class="w-full h-[380px] border-0"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
@@ -444,8 +432,4 @@
             </div>
         </section>
     @endif
-
-    @push('scripts')
-        <script async src="https://www.instagram.com/embed.js"></script>
-    @endpush
 </x-layouts.app>

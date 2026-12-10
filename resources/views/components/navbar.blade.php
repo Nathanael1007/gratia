@@ -42,7 +42,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -57,7 +57,7 @@
                 <img src="{{ asset('images/logo/gratia.jpg') }}" alt="Logo Gratia Choir" class="h-10 w-auto rounded-lg">
                 <span class="font-['Playfair_Display'] text-xl font-bold text-[#862B7A]">Gratia Choir</span>
             </div>
-            <button onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -65,12 +65,12 @@
         </div>
 
         <nav class="flex flex-col items-center justify-center gap-6 my-auto text-xl font-semibold text-[#1A1A1A]">
-            <a href="{{ route('home') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('home') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Beranda</a>
-            <a href="{{ route('tentang') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('tentang') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Tentang Kami</a>
-            <a href="{{ route('struktur') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('struktur') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Struktur Organisasi</a>
-            <a href="{{ route('prestasi') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('prestasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Prestasi</a>
-            <a href="{{ route('dokumentasi') }}" onclick="toggleMobileMenu()" class="{{ request()->routeIs('dokumentasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Dokumentasi</a>
-            <a href="{{ route('home') }}#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
+            <a href="{{ route('home') }}" data-mobile-menu-toggle class="{{ request()->routeIs('home') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Beranda</a>
+            <a href="{{ route('tentang') }}" data-mobile-menu-toggle class="{{ request()->routeIs('tentang') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Tentang Kami</a>
+            <a href="{{ route('struktur') }}" data-mobile-menu-toggle class="{{ request()->routeIs('struktur') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Struktur Organisasi</a>
+            <a href="{{ route('prestasi') }}" data-mobile-menu-toggle class="{{ request()->routeIs('prestasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Prestasi</a>
+            <a href="{{ route('dokumentasi') }}" data-mobile-menu-toggle class="{{ request()->routeIs('dokumentasi') ? 'text-[#862B7A]' : 'hover:text-[#862B7A]' }} transition-colors">Dokumentasi</a>
+            <a href="{{ route('home') }}#kontak" data-mobile-menu-toggle class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
 
         <div class="text-center text-xs text-[#6B6B6B] border-t border-gray-100 pt-4">

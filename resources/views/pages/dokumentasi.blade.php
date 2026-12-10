@@ -29,7 +29,7 @@
     {{-- ======================================================== --}}
     {{-- VIDEO GALLERY SECTION                                    --}}
     {{-- ======================================================== --}}
-    <section id="galeri" class="section-padding bg-white" x-data="{ selectedYear: 'all', sortAsc: false }">
+    <section id="galeri" class="section-padding bg-white" data-video-gallery>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <x-section-header
                 badge="Dokumentasi Penampilan"
@@ -48,17 +48,15 @@
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                                 <button
                                     type="button"
-                                    @click="selectedYear = 'all'"
-                                    :class="selectedYear === 'all' ? 'bg-[#1A1A1A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                    class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                    data-year-filter-btn="all"
+                                    class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1A1A1A] text-white shadow-sm">
                                     Semua ({{ $videos->count() }})
                                 </button>
                                 @foreach($videoYears as $year)
                                     <button
                                         type="button"
-                                        @click="selectedYear = '{{ $year }}'"
-                                        :class="selectedYear === '{{ $year }}' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="{{ $year }}"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         {{ $year }}
                                     </button>
                                 @endforeach
@@ -67,25 +65,24 @@
                             <div class="flex justify-center sm:justify-end">
                                 <button
                                     type="button"
-                                    @click="sortAsc = !sortAsc"
+                                    data-video-sort-btn
+                                    data-sort-asc="false"
                                     class="interactive-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1A1A1A] border border-gray-200 hover:border-[#862B7A]/40 hover:text-[#862B7A]">
-                                    <svg class="w-3.5 h-3.5 transition-transform duration-300" :class="sortAsc ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3.5 h-3.5 transition-transform duration-300" data-sort-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
                                     </svg>
-                                    <span x-text="sortAsc ? 'Tahun: Terlama → Terbaru' : 'Tahun: Terbaru → Terlama'">Tahun: Terbaru → Terlama</span>
+                                    <span data-sort-label>Tahun: Terbaru → Terlama</span>
                                 </button>
                             </div>
                         </div>
                     @endif
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger" data-video-grid>
                         @foreach($videos as $video)
                             <div
-                                x-show="selectedYear === 'all' || selectedYear === '{{ $video->performance_year }}'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? ({{ $videos->count() }} - {{ $loop->index }}) : {{ $loop->index }} }"
+                                data-video-item
+                                data-year="{{ $video->performance_year }}"
+                                data-index="{{ $loop->index }}"
                                 class="flex">
                                 <div class="w-full h-full">
                                     <x-video-embed :item="$video" />

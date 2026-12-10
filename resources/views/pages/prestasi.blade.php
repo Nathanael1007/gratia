@@ -29,7 +29,7 @@
     {{-- ======================================================== --}}
     {{-- 1. ACHIEVEMENTS (PRESTASI) SECTION                        --}}
     {{-- ======================================================== --}}
-    <section id="prestasi" class="section-padding bg-white" x-data="{ currentFilter: 'semua' }">
+    <section id="prestasi" class="section-padding bg-white" data-prestasi-filter>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <x-section-header
                 badge="Rekam Jejak"
@@ -39,19 +39,19 @@
 
             <!-- Interactive Counter Cards (Click to Filter) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12 animate-fade-up">
-                <button type="button" @click="currentFilter = 'semua'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A]" :class="currentFilter === 'semua' ? 'ring-2 ring-[#862B7A]/30' : ''">
+                <button type="button" data-achievement-filter-btn="semua" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#862B7A] ring-2 ring-[#862B7A]/30">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#862B7A]">
                         <span class="counter" data-target="{{ $achievements->count() }}">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Total Prestasi</p>
                 </button>
-                <button type="button" @click="currentFilter = 'nasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-indigo-600" :class="currentFilter === 'nasional' ? 'ring-2 ring-indigo-500/30' : ''">
+                <button type="button" data-achievement-filter-btn="nasional" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-indigo-600">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-indigo-700">
                         <span class="counter" data-target="{{ $achievements->where('level', 'nasional')->count() }}">0</span>
                     </div>
                     <p class="text-xs uppercase font-bold tracking-wider text-[#6B6B6B] mt-2">Tingkat Nasional</p>
                 </button>
-                <button type="button" @click="currentFilter = 'internasional'" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]" :class="currentFilter === 'internasional' ? 'ring-2 ring-[#FFBC01]/50' : ''">
+                <button type="button" data-achievement-filter-btn="internasional" class="card interactive-card p-6 text-center bg-[#F7F5F8] border-b-4 border-[#FFBC01]">
                     <div class="font-['Playfair_Display'] text-4xl sm:text-5xl font-extrabold text-[#1A1A1A]">
                         <span class="counter" data-target="{{ $achievements->where('level', 'internasional')->count() }}">0</span>
                     </div>
@@ -62,24 +62,21 @@
             <!-- Filter Buttons (No Reload) -->
             <div class="flex flex-wrap items-center justify-center gap-2 mb-10 animate-fade-up">
                 <button
-                    @click="currentFilter = 'semua'"
                     type="button"
-                    :class="currentFilter === 'semua' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                    data-achievement-pill="semua"
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#862B7A] text-white shadow-sm">
                     Semua ({{ $achievements->count() }})
                 </button>
                 <button
-                    @click="currentFilter = 'nasional'"
                     type="button"
-                    :class="currentFilter === 'nasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                    data-achievement-pill="nasional"
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                     Nasional ({{ $achievements->where('level', 'nasional')->count() }})
                 </button>
                 <button
-                    @click="currentFilter = 'internasional'"
                     type="button"
-                    :class="currentFilter === 'internasional' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold">
+                    data-achievement-pill="internasional"
+                    class="interactive-pill px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                     Internasional ({{ $achievements->where('level', 'internasional')->count() }})
                 </button>
             </div>
@@ -87,11 +84,7 @@
             <!-- Achievement Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($achievements as $ach)
-                    <div
-                        x-show="currentFilter === 'semua' || currentFilter === '{{ $ach->level }}'"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 transform scale-95"
-                        x-transition:enter-end="opacity-100 transform scale-100">
+                    <div data-achievement-level="{{ $ach->level }}">
                         <x-achievement-card :achievement="$ach" />
                     </div>
                 @endforeach

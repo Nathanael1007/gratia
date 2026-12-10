@@ -37,8 +37,7 @@
     }
     </script>
 
-    <link rel="preload" as="style" href="../build/assets/app-W_7-u5Jt.css" /><link rel="modulepreload" as="script" href="../build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="../build/assets/app-W_7-u5Jt.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-</head>
+    <link rel="preload" as="style" href="../build/assets/app-gI2gan2X.css" /><link rel="modulepreload" as="script" href="../build/assets/app-CEBMAMsY.js" /><link rel="stylesheet" href="../build/assets/app-gI2gan2X.css" data-navigate-track="reload" /><script type="module" src="../build/assets/app-CEBMAMsY.js" data-navigate-track="reload"></script></head>
 <body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#862B7A] selection:text-white">
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#862B7A] to-[#FFBC01] z-[60] transition-[width] duration-75 pointer-events-none"></div>
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 transition-all duration-300">
@@ -83,7 +82,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -98,7 +97,7 @@
                 <img src="../images/logo/gratia.jpg" alt="Logo Gratia Choir" class="h-10 w-auto rounded-lg">
                 <span class="font-['Playfair_Display'] text-xl font-bold text-[#862B7A]">Gratia Choir</span>
             </div>
-            <button onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -106,12 +105,12 @@
         </div>
 
         <nav class="flex flex-col items-center justify-center gap-6 my-auto text-xl font-semibold text-[#1A1A1A]">
-            <a href="../" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Beranda</a>
-            <a href="../tentang/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
-            <a href="../struktur/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
-            <a href="../prestasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Prestasi</a>
-            <a href="../dokumentasi/" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Dokumentasi</a>
-            <a href="../#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
+            <a href="../" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Beranda</a>
+            <a href="../tentang/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
+            <a href="../struktur/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
+            <a href="../prestasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Prestasi</a>
+            <a href="../dokumentasi/" data-mobile-menu-toggle class="text-[#862B7A] transition-colors">Dokumentasi</a>
+            <a href="../#kontak" data-mobile-menu-toggle class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
 
         <div class="text-center text-xs text-[#6B6B6B] border-t border-gray-100 pt-4">
@@ -149,7 +148,7 @@
     
     
     
-    <section id="galeri" class="section-padding bg-white" x-data="{ selectedYear: 'all', sortAsc: false }">
+    <section id="galeri" class="section-padding bg-white" data-video-gallery>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-14 text-center animate-fade-up">
             <span class="inline-block px-3 py-1 bg-[#862B7A]/10 text-[#862B7A] text-xs font-semibold rounded-full uppercase tracking-wider mb-3">
@@ -171,51 +170,44 @@
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                                 <button
                                     type="button"
-                                    @click="selectedYear = 'all'"
-                                    :class="selectedYear === 'all' ? 'bg-[#1A1A1A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                    class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                    data-year-filter-btn="all"
+                                    class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1A1A1A] text-white shadow-sm">
                                     Semua (12)
                                 </button>
                                                                     <button
                                         type="button"
-                                        @click="selectedYear = '2026'"
-                                        :class="selectedYear === '2026' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="2026"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         2026
                                     </button>
                                                                     <button
                                         type="button"
-                                        @click="selectedYear = '2024'"
-                                        :class="selectedYear === '2024' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="2024"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         2024
                                     </button>
                                                                     <button
                                         type="button"
-                                        @click="selectedYear = '2023'"
-                                        :class="selectedYear === '2023' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="2023"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         2023
                                     </button>
                                                                     <button
                                         type="button"
-                                        @click="selectedYear = '2022'"
-                                        :class="selectedYear === '2022' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="2022"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         2022
                                     </button>
                                                                     <button
                                         type="button"
-                                        @click="selectedYear = '2019'"
-                                        :class="selectedYear === '2019' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="2019"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         2019
                                     </button>
                                                                     <button
                                         type="button"
-                                        @click="selectedYear = '2017'"
-                                        :class="selectedYear === '2017' ? 'bg-[#862B7A] text-white shadow-sm' : 'bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200'"
-                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                                        data-year-filter-btn="2017"
+                                        class="interactive-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F7F5F8] text-[#6B6B6B] hover:text-[#862B7A] border border-gray-200">
                                         2017
                                     </button>
                                                             </div>
@@ -223,57 +215,45 @@
                             <div class="flex justify-center sm:justify-end">
                                 <button
                                     type="button"
-                                    @click="sortAsc = !sortAsc"
+                                    data-video-sort-btn
+                                    data-sort-asc="false"
                                     class="interactive-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1A1A1A] border border-gray-200 hover:border-[#862B7A]/40 hover:text-[#862B7A]">
-                                    <svg class="w-3.5 h-3.5 transition-transform duration-300" :class="sortAsc ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-3.5 h-3.5 transition-transform duration-300" data-sort-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/>
                                     </svg>
-                                    <span x-text="sortAsc ? 'Tahun: Terlama → Terbaru' : 'Tahun: Terbaru → Terlama'">Tahun: Terbaru → Terlama</span>
+                                    <span data-sort-label>Tahun: Terbaru → Terlama</span>
                                 </button>
                             </div>
                         </div>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger" data-video-grid>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2026'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 0) : 0 }"
+                                data-video-item
+                                data-year="2026"
+                                data-index="0"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="LEnaVQB81gA" data-video-title="Don’t Stop Me Now (Queen)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2026
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/LEnaVQB81gA/hqdefault.jpg" alt="Don’t Stop Me Now (Queen)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/LEnaVQB81gA/hqdefault.jpg" alt="Don’t Stop Me Now (Queen)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/LEnaVQB81gA?autoplay=1&rel=0"
-                title="Don’t Stop Me Now (Queen)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -289,9 +269,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/LEnaVQB81gA"
@@ -304,49 +284,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2026'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 1) : 1 }"
+                                data-video-item
+                                data-year="2026"
+                                data-index="1"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="bMJZ0lGwW0s" data-video-title="European Grand Prix For Choral Singing (EGP)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2026
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/bMJZ0lGwW0s/hqdefault.jpg" alt="European Grand Prix For Choral Singing (EGP)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/bMJZ0lGwW0s/hqdefault.jpg" alt="European Grand Prix For Choral Singing (EGP)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/bMJZ0lGwW0s?autoplay=1&rel=0"
-                title="European Grand Prix For Choral Singing (EGP)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -362,9 +328,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/bMJZ0lGwW0s"
@@ -377,49 +343,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2024'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 2) : 2 }"
+                                data-video-item
+                                data-year="2024"
+                                data-index="2"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="8ccVhGYXheI" data-video-title="Father Thunder / Pērkontēvs (Laura Jēkabsone)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2024
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/8ccVhGYXheI/hqdefault.jpg" alt="Father Thunder / Pērkontēvs (Laura Jēkabsone)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/8ccVhGYXheI/hqdefault.jpg" alt="Father Thunder / Pērkontēvs (Laura Jēkabsone)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/8ccVhGYXheI?autoplay=1&rel=0"
-                title="Father Thunder / Pērkontēvs (Laura Jēkabsone)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -435,9 +387,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/8ccVhGYXheI"
@@ -450,49 +402,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2023'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 3) : 3 }"
+                                data-video-item
+                                data-year="2023"
+                                data-index="3"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="cY-8gB1zxuc" data-video-title="Cikala Le Pong-Pong (Arr. Ken Steven)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2023
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/cY-8gB1zxuc/hqdefault.jpg" alt="Cikala Le Pong-Pong (Arr. Ken Steven)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/cY-8gB1zxuc/hqdefault.jpg" alt="Cikala Le Pong-Pong (Arr. Ken Steven)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/cY-8gB1zxuc?autoplay=1&rel=0"
-                title="Cikala Le Pong-Pong (Arr. Ken Steven)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -508,9 +446,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/cY-8gB1zxuc"
@@ -523,49 +461,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2023'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 4) : 4 }"
+                                data-video-item
+                                data-year="2023"
+                                data-index="4"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="vkxZRmUaTqo" data-video-title="Malin (Bagus S. Utomo)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2023
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/vkxZRmUaTqo/hqdefault.jpg" alt="Malin (Bagus S. Utomo)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/vkxZRmUaTqo/hqdefault.jpg" alt="Malin (Bagus S. Utomo)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/vkxZRmUaTqo?autoplay=1&rel=0"
-                title="Malin (Bagus S. Utomo)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -581,9 +505,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/vkxZRmUaTqo"
@@ -596,49 +520,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2022'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 5) : 5 }"
+                                data-video-item
+                                data-year="2022"
+                                data-index="5"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="QiriknqKYKE" data-video-title="Māte Saule (Pēteris Vasks)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2022
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/QiriknqKYKE/hqdefault.jpg" alt="Māte Saule (Pēteris Vasks)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/QiriknqKYKE/hqdefault.jpg" alt="Māte Saule (Pēteris Vasks)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/QiriknqKYKE?autoplay=1&rel=0"
-                title="Māte Saule (Pēteris Vasks)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -654,9 +564,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/QiriknqKYKE"
@@ -669,49 +579,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2019'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 6) : 6 }"
+                                data-video-item
+                                data-year="2019"
+                                data-index="6"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="ftQPW3MCbo8" data-video-title="Domine Deus Meus (Gyöngyösi)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2019
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/ftQPW3MCbo8/hqdefault.jpg" alt="Domine Deus Meus (Gyöngyösi)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/ftQPW3MCbo8/hqdefault.jpg" alt="Domine Deus Meus (Gyöngyösi)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/ftQPW3MCbo8?autoplay=1&rel=0"
-                title="Domine Deus Meus (Gyöngyösi)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -727,9 +623,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/ftQPW3MCbo8"
@@ -742,49 +638,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2019'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 7) : 7 }"
+                                data-video-item
+                                data-year="2019"
+                                data-index="7"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="hafRhcy4a2E" data-video-title="Crucifixus (Antonio Lotti)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2019
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/hafRhcy4a2E/hqdefault.jpg" alt="Crucifixus (Antonio Lotti)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/hafRhcy4a2E/hqdefault.jpg" alt="Crucifixus (Antonio Lotti)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/hafRhcy4a2E?autoplay=1&rel=0"
-                title="Crucifixus (Antonio Lotti)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -800,9 +682,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/hafRhcy4a2E"
@@ -815,49 +697,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2019'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 8) : 8 }"
+                                data-video-item
+                                data-year="2019"
+                                data-index="8"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="7N2dZAEUHH8" data-video-title="Aglepta (Arne Mellnäs)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2019
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/7N2dZAEUHH8/hqdefault.jpg" alt="Aglepta (Arne Mellnäs)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/7N2dZAEUHH8/hqdefault.jpg" alt="Aglepta (Arne Mellnäs)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/7N2dZAEUHH8?autoplay=1&rel=0"
-                title="Aglepta (Arne Mellnäs)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -873,9 +741,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/7N2dZAEUHH8"
@@ -888,49 +756,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2017'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 9) : 9 }"
+                                data-video-item
+                                data-year="2017"
+                                data-index="9"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="uQ8BlRVFASE" data-video-title="Māte Saule (Pēteris Vasks)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2017
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/uQ8BlRVFASE/hqdefault.jpg" alt="Māte Saule (Pēteris Vasks)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/uQ8BlRVFASE/hqdefault.jpg" alt="Māte Saule (Pēteris Vasks)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/uQ8BlRVFASE?autoplay=1&rel=0"
-                title="Māte Saule (Pēteris Vasks)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -946,9 +800,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/uQ8BlRVFASE"
@@ -961,49 +815,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2017'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 10) : 10 }"
+                                data-video-item
+                                data-year="2017"
+                                data-index="10"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="kCT-UIt65r8" data-video-title="Yamko Rambe Yamko (Arr. Agustinus Bambang Jusana)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2017
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/kCT-UIt65r8/hqdefault.jpg" alt="Yamko Rambe Yamko (Arr. Agustinus Bambang Jusana)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/kCT-UIt65r8/hqdefault.jpg" alt="Yamko Rambe Yamko (Arr. Agustinus Bambang Jusana)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/kCT-UIt65r8?autoplay=1&rel=0"
-                title="Yamko Rambe Yamko (Arr. Agustinus Bambang Jusana)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -1019,9 +859,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/kCT-UIt65r8"
@@ -1034,49 +874,35 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                                     <div
-                                x-show="selectedYear === 'all' || selectedYear === '2017'"
-                                x-transition:enter="transition ease-out duration-200"
-                                x-transition:enter-start="opacity-0 scale-95"
-                                x-transition:enter-end="opacity-100 scale-100"
-                                :style="{ order: sortAsc ? (12 - 11) : 11 }"
+                                data-video-item
+                                data-year="2017"
+                                data-index="11"
                                 class="flex">
                                 <div class="w-full h-full">
-                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" x-data="{ isPlaying: false }">
+                                    <div class="card interactive-card overflow-hidden group h-full flex flex-col justify-between hover:border-[#862B7A]/35" data-video-card data-youtube-id="jzolOfo4r1w" data-video-title="Ave Verum Corpus (William Byrd)">
     <div class="relative aspect-video bg-black rounded-t-xl overflow-hidden">
                     <span class="absolute top-3 left-3 z-20 inline-flex items-center px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[#FFBC01] border border-white/15 text-[11px] font-bold tracking-wide pointer-events-none">
                 2017
             </span>
         
         <!-- Poster / Thumbnail Mode -->
-        <template x-if="!isPlaying">
-            <div @click="isPlaying = true" class="relative w-full h-full cursor-pointer flex items-center justify-center">
-                                    <img src="https://img.youtube.com/vi/jzolOfo4r1w/hqdefault.jpg" alt="Ave Verum Corpus (William Byrd)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
+        <div data-video-poster data-video-toggle class="relative w-full h-full cursor-pointer flex items-center justify-center">
+                            <img src="https://img.youtube.com/vi/jzolOfo4r1w/hqdefault.jpg" alt="Ave Verum Corpus (William Byrd)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors"></div>
 
-                <!-- Play Button Icon -->
-                <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
-                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </div>
+            <!-- Play Button Icon -->
+            <div class="relative z-10 w-14 h-14 rounded-full bg-[#862B7A] text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-active:scale-95 group-hover:bg-[#FFBC01] group-hover:text-[#1A1A1A] transition-all duration-200">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
             </div>
-        </template>
+        </div>
 
         <!-- Active Iframe Mode -->
-        <template x-if="isPlaying">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/jzolOfo4r1w?autoplay=1&rel=0"
-                title="Ave Verum Corpus (William Byrd)"
-                class="w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </template>
+        <div data-video-player class="hidden w-full h-full"></div>
     </div>
 
             <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
@@ -1092,9 +918,9 @@
                             <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                     <button
                         type="button"
-                        @click="isPlaying = !isPlaying"
+                        data-video-toggle
                         class="font-semibold text-[#6B6B6B] hover:text-[#862B7A] active:scale-95 transition-all cursor-pointer">
-                        <span x-text="isPlaying ? 'Tutup Pemutar' : 'Putar Video'">Putar Video</span>
+                        <span data-video-toggle-label>Putar Video</span>
                     </button>
                     <a
                         href="https://youtu.be/jzolOfo4r1w"
@@ -1107,7 +933,6 @@
                 </div>
                     </div>
     </div>
-
                                 </div>
                             </div>
                                             </div>

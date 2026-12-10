@@ -37,8 +37,7 @@
     }
     </script>
 
-    <link rel="preload" as="style" href="./build/assets/app-W_7-u5Jt.css" /><link rel="modulepreload" as="script" href="./build/assets/app-jrxpdYrs.js" /><link rel="stylesheet" href="./build/assets/app-W_7-u5Jt.css" data-navigate-track="reload" /><script type="module" src="./build/assets/app-jrxpdYrs.js" data-navigate-track="reload"></script>    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
-</head>
+    <link rel="preload" as="style" href="./build/assets/app-gI2gan2X.css" /><link rel="modulepreload" as="script" href="./build/assets/app-CEBMAMsY.js" /><link rel="stylesheet" href="./build/assets/app-gI2gan2X.css" data-navigate-track="reload" /><script type="module" src="./build/assets/app-CEBMAMsY.js" data-navigate-track="reload"></script></head>
 <body class="bg-white text-[#1A1A1A] antialiased selection:bg-[#862B7A] selection:text-white">
     <div id="scroll-progress" class="fixed top-0 left-0 h-[2.5px] w-0 bg-gradient-to-r from-[#862B7A] to-[#FFBC01] z-[60] transition-[width] duration-75 pointer-events-none"></div>
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100/80 transition-all duration-300">
@@ -83,7 +82,7 @@
             </nav>
 
             <!-- Mobile Menu Toggle Button -->
-            <button onclick="toggleMobileMenu()" type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="lg:hidden interactive-pill p-2.5 rounded-lg text-[#1A1A1A] hover:bg-[#F7F5F8] focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Buka Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -98,7 +97,7 @@
                 <img src="./images/logo/gratia.jpg" alt="Logo Gratia Choir" class="h-10 w-auto rounded-lg">
                 <span class="font-['Playfair_Display'] text-xl font-bold text-[#862B7A]">Gratia Choir</span>
             </div>
-            <button onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
+            <button data-mobile-menu-toggle type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#862B7A]" aria-label="Tutup Menu Navigasi">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -106,12 +105,12 @@
         </div>
 
         <nav class="flex flex-col items-center justify-center gap-6 my-auto text-xl font-semibold text-[#1A1A1A]">
-            <a href="./" onclick="toggleMobileMenu()" class="text-[#862B7A] transition-colors">Beranda</a>
-            <a href="./tentang/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
-            <a href="./struktur/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
-            <a href="./prestasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Prestasi</a>
-            <a href="./dokumentasi/" onclick="toggleMobileMenu()" class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
-            <a href="#kontak" onclick="toggleMobileMenu()" class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
+            <a href="./" data-mobile-menu-toggle class="text-[#862B7A] transition-colors">Beranda</a>
+            <a href="./tentang/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Tentang Kami</a>
+            <a href="./struktur/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Struktur Organisasi</a>
+            <a href="./prestasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Prestasi</a>
+            <a href="./dokumentasi/" data-mobile-menu-toggle class="hover:text-[#862B7A] transition-colors">Dokumentasi</a>
+            <a href="#kontak" data-mobile-menu-toggle class="btn-primary !px-8 !py-3 text-base mt-2">Hubungi Kami</a>
         </nav>
 
         <div class="text-center text-xs text-[#6B6B6B] border-t border-gray-100 pt-4">
@@ -334,23 +333,14 @@
                         data-lenis-prevent
                         data-expanded="false"
                         class="max-h-[560px] sm:max-h-[620px] overflow-y-auto overscroll-contain minimal-scrollbar bg-white transition-[max-height] duration-300 ease-out">
-                        <blockquote
-                            class="instagram-media"
-                            data-instgrm-permalink="https://www.instagram.com/gratiachoir/?utm_source=ig_embed&amp;utm_campaign=loading"
-                            data-instgrm-version="14"
-                            style="background:#FFF; border:0; border-radius:0; box-shadow:none; margin:0; max-width:100%; min-width:100%; padding:0; width:100%;">
-                            <div class="p-10 text-center">
-                                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FCAF45] via-[#E1306C] to-[#833AB4] p-0.5 mx-auto mb-3">
-                                    <img src="./images/logo/gratia.jpg" alt="Gratia Choir" class="w-full h-full object-contain rounded-full bg-white p-1">
-                                </div>
-                                <p class="text-sm font-semibold text-[#1A1A1A] mb-1">@gratiachoir</p>
-                                <p class="text-xs text-[#6B6B6B] mb-4">Memuat pratinjau langsung dari Instagram...</p>
-                                <a href="https://instagram.com/gratiachoir" target="_blank" rel="noopener noreferrer"
-                                   class="btn-primary text-xs !px-5 !py-2.5">
-                                    <span>Buka @gratiachoir di Instagram</span>
-                                </a>
-                            </div>
-                        </blockquote>
+                        <iframe
+                            src="https://www.instagram.com/gratiachoir/embed/"
+                            title="Instagram Feed @gratiachoir"
+                            class="w-full h-[560px] sm:h-[620px] border-0 bg-white"
+                            loading="lazy"
+                            allowtransparency="true"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
                     </div>
 
                     <!-- Minimalist Footer Info Bar -->
@@ -416,36 +406,31 @@
                     <div class="flex flex-wrap items-center justify-center gap-2 mb-3" data-service-tags>
                                                     <button
                                 type="button"
-                                data-service-btn
-                                onclick="selectServiceTag(this, 'Konser &amp; Pertunjukan')"
+                                data-service-btn="Konser &amp; Pertunjukan"
                                 class="interactive-pill px-3 py-1.5 rounded-full text-xs border bg-white/5 text-gray-300 border-white/15 hover:border-[#FFBC01]/60 hover:text-white">
                                 Konser &amp; Pertunjukan
                             </button>
                                                     <button
                                 type="button"
-                                data-service-btn
-                                onclick="selectServiceTag(this, 'Liturgi / Misa')"
+                                data-service-btn="Liturgi / Misa"
                                 class="interactive-pill px-3 py-1.5 rounded-full text-xs border bg-white/5 text-gray-300 border-white/15 hover:border-[#FFBC01]/60 hover:text-white">
                                 Liturgi / Misa
                             </button>
                                                     <button
                                 type="button"
-                                data-service-btn
-                                onclick="selectServiceTag(this, 'Wedding')"
+                                data-service-btn="Wedding"
                                 class="interactive-pill px-3 py-1.5 rounded-full text-xs border bg-white/5 text-gray-300 border-white/15 hover:border-[#FFBC01]/60 hover:text-white">
                                 Wedding
                             </button>
                                                     <button
                                 type="button"
-                                data-service-btn
-                                onclick="selectServiceTag(this, 'Wisuda &amp; Acara Kampus')"
+                                data-service-btn="Wisuda &amp; Acara Kampus"
                                 class="interactive-pill px-3 py-1.5 rounded-full text-xs border bg-white/5 text-gray-300 border-white/15 hover:border-[#FFBC01]/60 hover:text-white">
                                 Wisuda &amp; Acara Kampus
                             </button>
                                                     <button
                                 type="button"
-                                data-service-btn
-                                onclick="selectServiceTag(this, 'Sponsorship')"
+                                data-service-btn="Sponsorship"
                                 class="interactive-pill px-3 py-1.5 rounded-full text-xs border bg-white/5 text-gray-300 border-white/15 hover:border-[#FFBC01]/60 hover:text-white">
                                 Sponsorship
                             </button>
@@ -577,9 +562,7 @@
                     </div>
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.839801831853!2d110.4026815!3d-7.0260944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b9845c9acc3%3A0xaa82f4dab3bcca0e!2sUnika%20Soegijapranata!5e0!3m2!1sid!2sid!4v1711000000000!5m2!1sid!2sid"
-                        width="100%"
-                        height="380"
-                        style="border:0;"
+                        class="w-full h-[380px] border-0"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
@@ -651,6 +634,5 @@
     </div>
 </footer>
 
-            <script async src="https://www.instagram.com/embed.js"></script>
     </body>
 </html>
